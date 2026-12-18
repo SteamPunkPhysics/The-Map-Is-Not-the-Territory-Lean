@@ -193,11 +193,13 @@ theorem f4MulTensor_rank3_over_f2 :
 
 /-- Concrete 4-element quadratic extension field `F4 = 𝔽_2[ω] / (ω^2 + ω + 1)` represented on
 `ZMod 2 × ZMod 2` as `re + im * ω`. -/
-@[ext]
 structure F4 where
   re : ZMod 2
   im : ZMod 2
 deriving DecidableEq
+
+@[ext] theorem F4.ext {a b : F4} (hre : a.re = b.re) (him : a.im = b.im) : a = b := by
+  cases a; cases b; dsimp at hre him; subst hre; subst him; rfl
 
 instance : Zero F4 := ⟨⟨0, 0⟩⟩
 instance : One F4 := ⟨⟨1, 0⟩⟩
@@ -404,9 +406,9 @@ noncomputable def evalDivStepPoly {F I : Type*} [Field F]
   | .sub u v => env.getD u 0 - env.getD v 0
   | .mul u v => env.getD u 0 * env.getD v 0
   | .quot u v =>
-    match P[v]? with
-    | some (.const c) => env.getD u 0 * MvPolynomial.C (c⁻¹)
-    | _ => 0
+    Option.casesOn P[v]? 0 fun st =>
+      DivStep.casesOn st (fun c => env.getD u 0 * MvPolynomial.C (c⁻¹))
+        (fun _ => 0) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0)
 
 noncomputable def runDivStepsPoly {F I : Type*} [Field F]
     (P : List (DivStep F I)) (env : List (MvPolynomial I F)) :

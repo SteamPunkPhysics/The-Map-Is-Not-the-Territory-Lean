@@ -36,10 +36,10 @@ def len : Tree → ℕ | nil => 0 | cons _ b => b.len + 1
 def path : Tree → List Bool | nil => [] | cons a b => decide (a ≠ nil) :: b.path
 def num : ℕ → Tree | 0 => nil | k + 1 => cons nil (num k)
 def one : Tree := cons nil nil
-theorem size_hd_le (x : Tree) : x.hd.size ≤ x.size := by
-  cases x with | nil => exact le_rfl | cons a b => simp only [hd, size]; omega
-theorem size_tl_le (x : Tree) : x.tl.size ≤ x.size := by
-  cases x with | nil => exact le_rfl | cons a b => simp only [tl, size]; omega
+theorem size_hd_le (x : Tree) : x.hd.size ≤ x.size :=
+  Tree.casesOn x (Nat.le_refl _) fun a b => Nat.le_trans (Nat.le_add_right a.size b.size) (Nat.le_succ _)
+theorem size_tl_le (x : Tree) : x.tl.size ≤ x.size :=
+  Tree.casesOn x (Nat.le_refl _) fun a b => Nat.le_trans (Nat.le_add_left b.size a.size) (Nat.le_succ _)
 end Tree
 open _root_.PaperProofs.ClaudeRefutation.NS1.Tree
 inductive Fm where
@@ -179,11 +179,12 @@ def HasBilinearRankLE (R : Type*) [CommRing R] (r : ℕ) (B : (Fin 2 → R) → 
   ∃ (u v w : Fin r → Fin 2 → R), ∀ (x y : Fin 2 → R) (k : Fin 2),
     B x y k = ∑ t : Fin r, (u t 0 * x 0 + u t 1 * x 1) * (v t 0 * y 0 + v t 1 * y 1) * w t k
 theorem f4MulTensor_rank3_over_f2 : HasBilinearRankLE (ZMod 2) 3 (f4MulBilin (ZMod 2)) := by sorry
-@[ext]
 structure F4 where
   re : ZMod 2
   im : ZMod 2
 deriving DecidableEq
+@[ext] theorem F4.ext {a b : F4} (hre : a.re = b.re) (him : a.im = b.im) : a = b := by
+  cases a; cases b; dsimp at hre him; subst hre; subst him; rfl
 instance : Zero F4 := ⟨⟨0, 0⟩⟩
 instance : One F4 := ⟨⟨1, 0⟩⟩
 instance : Add F4 := ⟨fun a b => ⟨a.re + b.re, a.im + b.im⟩⟩
@@ -201,31 +202,19 @@ instance : Mul F4 := ⟨fun a b => ⟨a.re * b.re + a.im * b.im, a.re * b.im + a
 @[simp] private theorem f4_sub_re (a b : F4) : (a - b).re = a.re - b.re := rfl
 @[simp] private theorem f4_sub_im (a b : F4) : (a - b).im = a.im - b.im := rfl
 @[simp] private theorem f4_mul_re (a b : F4) : (a * b).re = a.re * b.re + a.im * b.im := rfl
-@[simp] private theorem f4_mul_im (a b : F4) :
-    (a * b).im = a.re * b.im + a.im * b.re + a.im * b.im := rfl
+@[simp] private theorem f4_mul_im (a b : F4) : (a * b).im = a.re * b.im + a.im * b.re + a.im * b.im := rfl
 instance : CommRing F4 where
-  zero := 0
-  one := 1
-  add := (· + ·)
-  neg := Neg.neg
-  sub := (· - ·)
-  mul := (· * ·)
-  nsmul := nsmulRec
-  zsmul := zsmulRec
-  npow := npowRec
+  zero := 0; one := 1; add := (· + ·); neg := Neg.neg; sub := (· - ·); mul := (· * ·)
+  nsmul := nsmulRec; zsmul := zsmulRec; npow := npowRec
   add_assoc a b c := by ext <;> simp <;> ring
   zero_add a := by ext <;> simp
   add_zero a := by ext <;> simp
   add_comm a b := by ext <;> simp <;> ring
   neg_add_cancel a := by ext <;> exact neg_add_cancel _
   sub_eq_add_neg a b := by ext <;> exact sub_eq_add_neg _ _
-  nsmul_zero _ := rfl
-  nsmul_succ _ _ := rfl
-  zsmul_zero' _ := rfl
-  zsmul_succ' _ _ := rfl
-  zsmul_neg' _ _ := rfl
-  npow_zero _ := rfl
-  npow_succ _ _ := rfl
+  nsmul_zero _ := rfl; nsmul_succ _ _ := rfl
+  zsmul_zero' _ := rfl; zsmul_succ' _ _ := rfl; zsmul_neg' _ _ := rfl
+  npow_zero _ := rfl; npow_succ _ _ := rfl
   mul_assoc a b c := by ext <;> simp <;> ring
   one_mul a := by ext <;> simp
   mul_one a := by ext <;> simp
@@ -254,7 +243,10 @@ noncomputable def evalDivStepPoly {F I : Type*} [Field F]
   | .const c => MvPolynomial.C c | .input v => MvPolynomial.X v
   | .add u v => env.getD u 0 + env.getD v 0 | .sub u v => env.getD u 0 - env.getD v 0
   | .mul u v => env.getD u 0 * env.getD v 0
-  | .quot u v => match P[v]? with | some (.const c) => env.getD u 0 * MvPolynomial.C (c⁻¹) | _ => 0
+  | .quot u v =>
+    Option.casesOn P[v]? 0 fun st =>
+      DivStep.casesOn st (fun c => env.getD u 0 * MvPolynomial.C (c⁻¹))
+        (fun _ => 0) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0)
 noncomputable def runDivStepsPoly {F I : Type*} [Field F]
     (P : List (DivStep F I)) (env : List (MvPolynomial I F)) : List (DivStep F I) → List (MvPolynomial I F)
   | [] => env | s :: ss => runDivStepsPoly P (env ++ [evalDivStepPoly P env s]) ss
