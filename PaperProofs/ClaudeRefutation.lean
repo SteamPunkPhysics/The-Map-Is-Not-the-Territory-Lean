@@ -75,15 +75,11 @@ def one : Tree := cons nil nil
 theorem size_pos (x : Tree) : 0 < x.size := by
   cases x <;> simp [size]
 
-theorem size_hd_le (x : Tree) : x.hd.size ≤ x.size := by
-  cases x with
-  | nil => exact le_rfl
-  | cons a b => simp only [hd, size]; omega
+theorem size_hd_le (x : Tree) : x.hd.size ≤ x.size :=
+  Tree.casesOn x (Nat.le_refl _) fun a b => Nat.le_trans (Nat.le_add_right a.size b.size) (Nat.le_succ _)
 
-theorem size_tl_le (x : Tree) : x.tl.size ≤ x.size := by
-  cases x with
-  | nil => exact le_rfl
-  | cons a b => simp only [tl, size]; omega
+theorem size_tl_le (x : Tree) : x.tl.size ≤ x.size :=
+  Tree.casesOn x (Nat.le_refl _) fun a b => Nat.le_trans (Nat.le_add_left b.size a.size) (Nat.le_succ _)
 
 end Tree
 

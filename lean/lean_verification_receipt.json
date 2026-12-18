@@ -1,6 +1,6 @@
 {
   "format": "paper_release.lean_verification_receipt.v2",
-  "verified_utc": "2026-12-18T18:24:15.517100+00:00",
+  "verified_utc": "2026-12-18T18:32:44.133727+00:00",
   "all_checks_passed": true,
   "toolchain": "leanprover/lean4:v4.37.1",
   "lean_version": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
@@ -130,7 +130,7 @@
     "lakefile.toml": "68215bd9a5d5c59ff7eab8808330c9bc5dd2ce544caf1e301a794ab3d5d2eb29",
     "lake-manifest.json": "b7fcbf099eba6b0e880f1e96f49e4f864eead59b83bde51d98a1e4e9f1b161e5",
     "PaperProofs.lean": "80a14a73bab82ba200760b7d85d5c4836f9cf04157206de02a5b21b5a0feebd3",
-    "PaperProofs/ClaudeRefutation.lean": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee",
+    "PaperProofs/ClaudeRefutation.lean": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf",
     "PaperProofs/PermanentBoundaries.lean": "1a80031ae95eea1fdbecceccf4f9c852f7bde8d29b99e016e9fce173414ebc54",
     "PaperProofs/OpenAIRefutation.lean": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
   },
@@ -146,7 +146,7 @@
       "axioms": [
         "propext"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "size_pos",
@@ -159,7 +159,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "size_hd_le",
@@ -167,810 +167,802 @@
       "file": "PaperProofs/ClaudeRefutation.lean",
       "line": 78,
       "signature": "theorem size_hd_le (x : Tree) : x.hd.size \u2264 x.size",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "axioms": [],
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "size_tl_le",
       "qualified_name": "PaperProofs.ClaudeRefutation.NS1.Tree.size_tl_le",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 83,
+      "line": 81,
       "signature": "theorem size_tl_le (x : Tree) : x.tl.size \u2264 x.size",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "axioms": [],
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "strict_rejects_tag",
       "qualified_name": "PaperProofs.ClaudeRefutation.strict_rejects_tag",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 277,
+      "line": 273,
       "signature": "theorem strict_rejects_tag (k : \u2115) : unary? (payload k).hd = none",
       "axioms": [],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "strict_rejects_payload",
       "qualified_name": "PaperProofs.ClaudeRefutation.strict_rejects_payload",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 279,
+      "line": 275,
       "signature": "theorem strict_rejects_payload (k : \u2115) : strictOfTree (payload k) = .fail",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "upstream_tags",
       "qualified_name": "PaperProofs.ClaudeRefutation.upstream_tags",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 282,
+      "line": 278,
       "signature": "theorem upstream_tags : Fm.ofTree (payload 0) = .id \u2227 Fm.ofTree (payload 6) = .guess",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "outer_canonical_both_decoders",
       "qualified_name": "PaperProofs.ClaudeRefutation.outer_canonical_both_decoders",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 285,
+      "line": 281,
       "signature": "theorem outer_canonical_both_decoders : Fm.ofTree outer.code = outer \u2227 strictOfTree outer.code = outer",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "ev_outer_payload0",
       "qualified_name": "PaperProofs.ClaudeRefutation.ev_outer_payload0",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 290,
+      "line": 286,
       "signature": "theorem ev_outer_payload0 {A : Type} [CommRing A] (\u03b8 : List Bool \u2192 A) : Ev \u03b8 outer (payload 0) [Run.det 4 .nil]",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "strictEv_outer_payload",
       "qualified_name": "PaperProofs.ClaudeRefutation.strictEv_outer_payload",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 302,
+      "line": 298,
       "signature": "theorem strictEv_outer_payload (k : \u2115) {A : Type} [CommRing A] (\u03b8 : List Bool \u2192 A) : StrictEv \u03b8 outer (payload k) []",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "claude_31node_value_split",
       "qualified_name": "PaperProofs.ClaudeRefutation.claude_31node_value_split",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 317,
+      "line": 313,
       "signature": "theorem claude_31node_value_split (\u03b8 : List Bool \u2192 \u2124) : (Tree.cons outer.code (payload 0)).size = 31 \u2227 Fm.ofTree outer.code = outer \u2227 strictOfTree outer.code = outer \u2227 (\u2203 l_ev l_st : List (Run \u2124), Ev \u03b8 outer (payload 0) l_ev \u2227 StrictEv \u03b8 outer (payload 0) l_st \u2227 (\u2200 r \u2208 l_ev, r.cost = 4) \u2227 weightSum l_ev = 1 \u2227 weightSum l_st = 0 \u2227 weightSum l_ev \u2260 weightSum l_st)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "ev_outer_payload6",
       "qualified_name": "PaperProofs.ClaudeRefutation.ev_outer_payload6",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 339,
+      "line": 335,
       "signature": "theorem ev_outer_payload6 {A : Type} [CommRing A] (\u03b8 : List Bool \u2192 A) : Ev \u03b8 outer (payload 6) [Run.det 4 .nil, Run.det 4 one]",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "ev_iterOuter_payload6",
       "qualified_name": "PaperProofs.ClaudeRefutation.ev_iterOuter_payload6",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 379,
+      "line": 375,
       "signature": "theorem ev_iterOuter_payload6 (k : \u2115) (\u03b8 : List Bool \u2192 \u2124) : \u2203 l : List (Run \u2124), Ev \u03b8 (iterOuter k) (payload 6) l \u2227 l.length = 2 ^ (k + 1) \u2227 (\u2200 r \u2208 l, r.th = 1)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "strictEv_iterOuter_payload6",
       "qualified_name": "PaperProofs.ClaudeRefutation.strictEv_iterOuter_payload6",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 412,
+      "line": 408,
       "signature": "theorem strictEv_iterOuter_payload6 (k : \u2115) (\u03b8 : List Bool \u2192 \u2124) : StrictEv \u03b8 (iterOuter k) (payload 6) []",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "claude_nondet_r_guesses_split",
       "qualified_name": "PaperProofs.ClaudeRefutation.claude_nondet_r_guesses_split",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 424,
+      "line": 420,
       "signature": "theorem claude_nondet_r_guesses_split (k : \u2115) (\u03b8 : List Bool \u2192 \u2124) : \u2203 l_ev l_st : List (Run \u2124), Ev \u03b8 (iterOuter k) (payload 6) l_ev \u2227 StrictEv \u03b8 (iterOuter k) (payload 6) l_st \u2227 l_ev.length = 2 ^ (k + 1) \u2227 l_st.length = 0 \u2227 weightSum l_ev = (2 : \u2124) ^ (k + 1) \u2227 weightSum l_st = 0 \u2227 weightSum l_ev \u2260 weightSum l_st",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "self_data_decoders",
       "qualified_name": "PaperProofs.ClaudeRefutation.self_data_decoders",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 450,
+      "line": 446,
       "signature": "theorem self_data_decoders : unary? selfData.hd = none \u2227 strictOfTree selfData = .fail \u2227 Fm.ofTree selfData = selfCall",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "claude_halting_promise_split",
       "qualified_name": "PaperProofs.ClaudeRefutation.claude_halting_promise_split",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 475,
+      "line": 471,
       "signature": "theorem claude_halting_promise_split {A : Type} [CommRing A] (\u03b8 : List Bool \u2192 A) : (Tree.cons selfCall.code selfData).size = 53 \u2227 Fm.ofTree selfCall.code = selfCall \u2227 strictOfTree selfCall.code = selfCall \u2227 StrictEv \u03b8 selfCall selfData [] \u2227 \u00ac \u2203 l, Ev \u03b8 selfCall selfData l",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "tree_eq_of_forall_probe_eq",
       "qualified_name": "PaperProofs.ClaudeRefutation.tree_eq_of_forall_probe_eq",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 535,
+      "line": 531,
       "signature": "theorem tree_eq_of_forall_probe_eq {t\u2081 t\u2082 : Tree} (h : \u2200 p : TreeProbe, evalProbe p t\u2081 = evalProbe p t\u2082) : t\u2081 = t\u2082",
       "axioms": [
         "propext"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "no_universal_data_only_repair",
       "qualified_name": "PaperProofs.ClaudeRefutation.no_universal_data_only_repair",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 558,
+      "line": 554,
       "signature": "theorem no_universal_data_only_repair (\u03c1 : Tree \u2192 Tree) (hpres : \u2200 (p : TreeProbe) (t : Tree), evalProbe p (\u03c1 t) = evalProbe p t) : (\u2200 t : Tree, \u03c1 t = t) \u2227 \u03c1 (payload 0) = payload 0 \u2227 \u03c1 selfData = selfData \u2227 Fm.ofTree (\u03c1 (payload 0)) \u2260 strictOfTree (\u03c1 (payload 0)) \u2227 Fm.ofTree (\u03c1 selfData) \u2260 strictOfTree (\u03c1 selfData)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "mem_permGraph",
       "qualified_name": "PaperProofs.ClaudeRefutation.mem_permGraph",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 583,
+      "line": 579,
       "signature": "@[simp] theorem mem_permGraph (s : Equiv.Perm V) (i j : V) : (i, j) \u2208 permGraph s \u2194 s i = j",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "card_permGraph",
       "qualified_name": "PaperProofs.ClaudeRefutation.card_permGraph",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 586,
+      "line": 582,
       "signature": "theorem card_permGraph (s : Equiv.Perm V) : (permGraph s).card = Fintype.card V",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "permGraph_injective",
       "qualified_name": "PaperProofs.ClaudeRefutation.permGraph_injective",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 590,
+      "line": 586,
       "signature": "theorem permGraph_injective : Function.Injective (permGraph (V := V))",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "matching_of_hits",
       "qualified_name": "PaperProofs.ClaudeRefutation.matching_of_hits",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 599,
+      "line": 595,
       "signature": "theorem matching_of_hits (a : Finset (V \u00d7 V)) (hc : a.card = Fintype.card V) (hr : \u2200 i, \u2203 j, (i, j) \u2208 a) (ht : \u2200 j, \u2203 i, (i, j) \u2208 a) : \u2203! s : Equiv.Perm V, permGraph s = a",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "hitWeight_permGraph",
       "qualified_name": "PaperProofs.ClaudeRefutation.hitWeight_permGraph",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 633,
+      "line": 629,
       "signature": "theorem hitWeight_permGraph [CommSemiring R] (s : Equiv.Perm V) : hitWeight (R := R) (permGraph s) = 1",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "hitWeight_nonmatching",
       "qualified_name": "PaperProofs.ClaudeRefutation.hitWeight_nonmatching",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 647,
+      "line": 643,
       "signature": "theorem hitWeight_nonmatching [CommSemiring R] (a : Finset (V \u00d7 V)) (hc : a.card = Fintype.card V) (h : \u00ac\u2203 s, permGraph s = a) : hitWeight (R := R) a = 0",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "weighted_support_sum_eq_permanent",
       "qualified_name": "PaperProofs.ClaudeRefutation.weighted_support_sum_eq_permanent",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 673,
+      "line": 669,
       "signature": "theorem weighted_support_sum_eq_permanent [CommSemiring R] (x : Matrix V V R) : \u2211 a \u2208 (Finset.univ : Finset (V \u00d7 V)).powersetCard (Fintype.card V), hitWeight (R := R) a * \u220f e \u2208 a, x e.1 e.2 = x.permanent",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "off_ray_completion_extracts_permanent",
       "qualified_name": "PaperProofs.ClaudeRefutation.off_ray_completion_extracts_permanent",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 706,
+      "line": 702,
       "signature": "theorem off_ray_completion_extracts_permanent [CommSemiring R] (x : Matrix V V R) : (\u2211 a \u2208 (Finset.univ : Finset (V \u00d7 V)).powerset, Polynomial.monomial a.card (hitWeight (R := R) a * \u220f e \u2208 a, x e.1 e.2)).coeff (Fintype.card V) = x.permanent",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "cellRow_lt",
       "qualified_name": "PaperProofs.ClaudeRefutation.cellRow_lt",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 774,
+      "line": 770,
       "signature": "theorem cellRow_lt {n : \u2115} (i j : Fin n) : i.val * n + j.val < n * n + 1",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "permRayPoly_agrees_on_canonicalRay",
       "qualified_name": "PaperProofs.ClaudeRefutation.permRayPoly_agrees_on_canonicalRay",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 796,
+      "line": 792,
       "signature": "theorem permRayPoly_agrees_on_canonicalRay {R : Type*} [CommSemiring R] {n : \u2115} (hn : 2 \u2264 n) (t : R) (\u2113 : Fin (n * n + 1)) (w : Fin \u2113.val \u2192 Bool) : let b : (k : Fin (n * n + 1)) \u2192 (Fin k.val \u2192 Bool) \u2192 R := fun k u => permRayPoly n (canonicalRayMatrix 1 k u) permRayPoly n (canonicalRayMatrix t \u2113 w) = canonicalWordPoly b (canonicalRayMatrix t \u2113 w)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "truncMul_comm",
       "qualified_name": "PaperProofs.ClaudeRefutation.truncMul_comm",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 908,
+      "line": 904,
       "signature": "theorem truncMul_comm {R : Type*} [CommSemiring R] {\u2113 : \u2115} (a b : TruncSeries R \u2113) : truncMul a b = truncMul b a",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "toTruncSeries_mul",
       "qualified_name": "PaperProofs.ClaudeRefutation.toTruncSeries_mul",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 928,
+      "line": 924,
       "signature": "theorem toTruncSeries_mul {R : Type*} [CommSemiring R] (\u2113 : \u2115) (p q : Polynomial R) : toTruncSeries \u2113 (p * q) = truncMul (toTruncSeries \u2113 p) (toTruncSeries \u2113 q)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "oneAddU_truncMul_geomInv",
       "qualified_name": "PaperProofs.ClaudeRefutation.oneAddU_truncMul_geomInv",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 946,
+      "line": 942,
       "signature": "theorem oneAddU_truncMul_geomInv {R : Type*} [CommRing R] (\u03b4 : R) (\u2113 : \u2115) : truncMul (oneAddU \u03b4 \u2113) (geomInv \u03b4 \u2113) = truncOne \u2113",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "geomInv_truncMul_oneAddU",
       "qualified_name": "PaperProofs.ClaudeRefutation.geomInv_truncMul_oneAddU",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 970,
+      "line": 966,
       "signature": "theorem geomInv_truncMul_oneAddU {R : Type*} [CommRing R] (\u03b4 : R) (\u2113 : \u2115) : truncMul (geomInv \u03b4 \u2113) (oneAddU \u03b4 \u2113) = truncOne \u2113",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "truncMul_scalar_ops_eq_sq",
       "qualified_name": "PaperProofs.ClaudeRefutation.truncMul_scalar_ops_eq_sq",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 976,
+      "line": 972,
       "signature": "theorem truncMul_scalar_ops_eq_sq (\u2113 : \u2115) : (\u2211 k \u2208 Finset.range (\u2113 + 1), ((k + 1) + k)) = (\u2113 + 1) ^ 2",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "map_evalTable",
       "qualified_name": "PaperProofs.ClaudeRefutation.DAGCircuit.map_evalTable",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1036,
+      "line": 1032,
       "signature": "theorem map_evalTable {V R S\u2081 S\u2082 : Type*} (\u03c0 : S\u2081 \u2192 S\u2082) (onVar\u2081 : V \u2192 S\u2081) (onConst\u2081 : R \u2192 S\u2081) (onAdd\u2081 onMul\u2081 : S\u2081 \u2192 S\u2081 \u2192 S\u2081) (onVar\u2082 : V \u2192 S\u2082) (onConst\u2082 : R \u2192 S\u2082) (onAdd\u2082 onMul\u2082 : S\u2082 \u2192 S\u2082 \u2192 S\u2082) (hVar : \u2200 v, \u03c0 (onVar\u2081 v) = onVar\u2082 v) (hConst : \u2200 c, \u03c0 (onConst\u2081 c) = onConst\u2082 c) (hAdd : \u2200 a b, \u03c0 (onAdd\u2081 a b) = onAdd\u2082 (\u03c0 a) (\u03c0 b)) (hMul : \u2200 a b, \u03c0 (onMul\u2081 a b) = onMul\u2082 (\u03c0 a) (\u03c0 b)) : \u2200 {L : \u2115} (C : DAGCircuit V R L) (k : Fin L), \u03c0 (evalTable onVar\u2081 onConst\u2081 onAdd\u2081 onMul\u2081 C k) = evalTable onVar\u2082 onConst\u2082 onAdd\u2082 onMul\u2082 C k",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "addGates_add_mulGates_le",
       "qualified_name": "PaperProofs.ClaudeRefutation.DAGCircuit.addGates_add_mulGates_le",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1089,
+      "line": 1085,
       "signature": "theorem addGates_add_mulGates_le {V R : Type*} {L : \u2115} (C : DAGCircuit V R L) : C.addGates + C.mulGates \u2264 L",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "dagEvalTrunc_eq_toTruncSeries_evalPoly",
       "qualified_name": "PaperProofs.ClaudeRefutation.dagEvalTrunc_eq_toTruncSeries_evalPoly",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1110,
+      "line": 1106,
       "signature": "theorem dagEvalTrunc_eq_toTruncSeries_evalPoly {V R : Type*} [CommSemiring R] {L : \u2115} (\u2113 : \u2115) (C : DAGCircuit V R L) (out : Fin L) (env : V \u2192 Polynomial R) : C.evalTrunc \u2113 (fun v => toTruncSeries \u2113 (env v)) out = toTruncSeries \u2113 (C.evalPoly env out)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "dagTruncOps_le_size_mul_sq",
       "qualified_name": "PaperProofs.ClaudeRefutation.dagTruncOps_le_size_mul_sq",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1132,
+      "line": 1128,
       "signature": "theorem dagTruncOps_le_size_mul_sq {V R : Type*} {L : \u2115} (C : DAGCircuit V R L) (\u2113 : \u2115) : dagTruncOps C \u2113 \u2264 L * (\u2113 + 1) ^ 2",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "dagWindowRepairOps_le_cubic",
       "qualified_name": "PaperProofs.ClaudeRefutation.dagWindowRepairOps_le_cubic",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1146,
+      "line": 1142,
       "signature": "theorem dagWindowRepairOps_le_cubic {V R : Type*} {L : \u2115} (N : \u2115) (C : DAGCircuit V R L) : (\u2211 \u2113 \u2208 Finset.range N, dagTruncOps C \u2113) \u2264 windowRepairCircuitOps N L \u2227 windowRepairCircuitOps N L \u2264 N ^ 3 * L",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "windowInputPrepOps_le",
       "qualified_name": "PaperProofs.ClaudeRefutation.windowInputPrepOps_le",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1174,
+      "line": 1170,
       "signature": "theorem windowInputPrepOps_le (N q : \u2115) : windowInputPrepOps N q \u2264 3 * N ^ 3 + N ^ 2 * q",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "toTruncSeries_ofTruncSeries",
       "qualified_name": "PaperProofs.ClaudeRefutation.toTruncSeries_ofTruncSeries",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1198,
+      "line": 1194,
       "signature": "theorem toTruncSeries_ofTruncSeries {R : Type*} [Semiring R] {\u2113 : \u2115} (s : TruncSeries R \u2113) : toTruncSeries \u2113 (ofTruncSeries s) = s",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "truncMul_eq_toTruncSeries_mul",
       "qualified_name": "PaperProofs.ClaudeRefutation.truncMul_eq_toTruncSeries_mul",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1210,
+      "line": 1206,
       "signature": "theorem truncMul_eq_toTruncSeries_mul {R : Type*} [CommSemiring R] {\u2113 : \u2115} (a b : TruncSeries R \u2113) : truncMul a b = toTruncSeries \u2113 (ofTruncSeries a * ofTruncSeries b)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "truncMul_assoc",
       "qualified_name": "PaperProofs.ClaudeRefutation.truncMul_assoc",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1215,
+      "line": 1211,
       "signature": "theorem truncMul_assoc {R : Type*} [CommSemiring R] {\u2113 : \u2115} (a b c : TruncSeries R \u2113) : truncMul (truncMul a b) c = truncMul a (truncMul b c)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "truncMul_one",
       "qualified_name": "PaperProofs.ClaudeRefutation.truncMul_one",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1232,
+      "line": 1228,
       "signature": "theorem truncMul_one {R : Type*} [CommSemiring R] {\u2113 : \u2115} (a : TruncSeries R \u2113) : truncMul a (truncOne \u2113) = a",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "one_truncMul",
       "qualified_name": "PaperProofs.ClaudeRefutation.one_truncMul",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1240,
+      "line": 1236,
       "signature": "theorem one_truncMul {R : Type*} [CommSemiring R] {\u2113 : \u2115} (a : TruncSeries R \u2113) : truncMul (truncOne \u2113) a = a",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "truncFinProd_toTruncSeries",
       "qualified_name": "PaperProofs.ClaudeRefutation.truncFinProd_toTruncSeries",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1250,
+      "line": 1246,
       "signature": "theorem truncFinProd_toTruncSeries {R : Type*} [CommSemiring R] (\u2113 : \u2115) {m : \u2115} (p : Fin m \u2192 Polynomial R) : truncFinProd (fun i => toTruncSeries \u2113 (p i)) = toTruncSeries \u2113 (\u220f i : Fin m, p i)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "truncFinProd_mul_distrib",
       "qualified_name": "PaperProofs.ClaudeRefutation.truncFinProd_mul_distrib",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1262,
+      "line": 1258,
       "signature": "theorem truncFinProd_mul_distrib {R : Type*} [CommSemiring R] {\u2113 m : \u2115} (f g : Fin m \u2192 TruncSeries R \u2113) : truncMul (truncFinProd f) (truncFinProd g) = truncFinProd (fun i => truncMul (f i) (g i))",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "sum_toTruncSeries_eq_eval_one",
       "qualified_name": "PaperProofs.ClaudeRefutation.sum_toTruncSeries_eq_eval_one",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1289,
+      "line": 1285,
       "signature": "theorem sum_toTruncSeries_eq_eval_one {R : Type*} [CommSemiring R] {\u2113 : \u2115} {p : Polynomial R} (hp : p.natDegree \u2264 \u2113) : (\u2211 k : Fin (\u2113 + 1), toTruncSeries \u2113 p k) = p.eval 1",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "prefixRowTruncFactor_mul_oneAddU",
       "qualified_name": "PaperProofs.ClaudeRefutation.prefixRowTruncFactor_mul_oneAddU",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1325,
+      "line": 1321,
       "signature": "theorem prefixRowTruncFactor_mul_oneAddU {A R : Type*} [Fintype A] [DecidableEq A] [CommRing R] (b0 : A) (Y_row : A \u2192 R) (\u2113 : \u2115) (req : Option (A \u2295 Unit)) : truncMul (prefixRowTruncFactor b0 Y_row \u2113 req) (oneAddU ((\u2211 b : A, Y_row b) - 1) \u2113) = toTruncSeries \u2113 (unnormPrefixRowPoly b0 Y_row req)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "natDegree_unnormPrefixRowPoly_le_one",
       "qualified_name": "PaperProofs.ClaudeRefutation.natDegree_unnormPrefixRowPoly_le_one",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1350,
+      "line": 1346,
       "signature": "theorem natDegree_unnormPrefixRowPoly_le_one {A R : Type*} [Fintype A] [DecidableEq A] [CommRing R] (b0 : A) (Y_row : A \u2192 R) (req : Option (A \u2295 Unit)) : (unnormPrefixRowPoly b0 Y_row req).natDegree \u2264 1",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "row_affine_length_window_specialization",
       "qualified_name": "PaperProofs.ClaudeRefutation.row_affine_length_window_specialization",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1451,
+      "line": 1447,
       "signature": "theorem row_affine_length_window_specialization {N : \u2115} {J A R : Type*} [Fintype J] [Fintype A] [DecidableEq A] [CommRing R] (b0 : A) (Y_letter : Fin N \u2192 A \u2192 R) (Y_end : Fin N \u2192 R) (\u2113 : \u2115) (h\u2113 : \u2113 < N) (req : J \u2192 Fin N \u2192 Option (A \u2295 Unit)) (c : J \u2192 R) : let clauseSeries : TruncSeries R \u2113 := fun k => \u2211 j : J, monomialWindowTruncEval b0 Y_letter \u2113 h\u2113 (c j) (req j) k let prefixDenom : TruncSeries R \u2113 := truncFinProd (fun i : Fin \u2113 => let idx : Fin N := \u27e8i.val, Nat.lt_trans i.isLt h\u2113\u27e9 oneAddU ((\u2211 a : A, Y_letter idx a) - 1) \u2113) let unnormalized : TruncSeries R \u2113 := truncMul clauseSeries prefixDenom Y_end \u27e8\u2113, h\u2113\u27e9 * (\u2211 k : Fin (\u2113 + 1), unnormalized k) = \u2211 w : Fin \u2113 \u2192 A, clauseCanonicalWordCoeff req c \u2113 w * Y_end \u27e8\u2113, h\u2113\u27e9 * \u220f i : Fin \u2113, Y_letter \u27e8i.val, Nat.lt_trans i.isLt h\u2113\u27e9 (w i)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "dag_row_affine_length_window_repair_exact",
       "qualified_name": "PaperProofs.ClaudeRefutation.dag_row_affine_length_window_repair_exact",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1787,
+      "line": 1783,
       "signature": "theorem dag_row_affine_length_window_repair_exact {N L : \u2115} {V J A R : Type*} [Fintype J] [Fintype A] [DecidableEq A] [CommRing R] (C : DAGCircuit V R L) (out : Fin L) (polyEnv : V \u2192 Polynomial R) (b0 : A) (Y_letter : Fin N \u2192 A \u2192 R) (Y_end : Fin N \u2192 R) (\u2113 : \u2115) (h\u2113 : \u2113 < N) (req : J \u2192 Fin N \u2192 Option (A \u2295 Unit)) (c : J \u2192 R) (hC : C.evalPoly polyEnv out = \u2211 j : J, Polynomial.C (c j) * \u220f r : Fin N, windowRowPolyFactor b0 Y_letter \u2113 r (req j r)) : let truncEnv : V \u2192 TruncSeries R \u2113 := fun v => toTruncSeries \u2113 (polyEnv v) let prefixDenom : TruncSeries R \u2113 := truncFinProd (fun i : Fin \u2113 => let idx : Fin N := \u27e8i.val, Nat.lt_trans i.isLt h\u2113\u27e9 oneAddU ((\u2211 a : A, Y_letter idx a) - 1) \u2113) Y_end \u27e8\u2113, h\u2113\u27e9 * (\u2211 k : Fin (\u2113 + 1), truncMul (C.evalTrunc \u2113 truncEnv out) prefixDenom k) = \u2211 w : Fin \u2113 \u2192 A, clauseCanonicalWordCoeff req c \u2113 w * Y_end \u27e8\u2113, h\u2113\u27e9 * \u220f i : Fin \u2113, Y_letter \u27e8i.val, Nat.lt_trans i.isLt h\u2113\u27e9 (w i)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "dyadic_digit_box_card",
       "qualified_name": "PaperProofs.ClaudeRefutation.dyadic_digit_box_card",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1839,
+      "line": 1835,
       "signature": "theorem dyadic_digit_box_card (b M : \u2115) : Fintype.card (Fin b \u2192 Fin (M + 1)) = (M + 1) ^ b",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "dyadicTallyWeight_le",
       "qualified_name": "PaperProofs.ClaudeRefutation.dyadicTallyWeight_le",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1845,
+      "line": 1841,
       "signature": "theorem dyadicTallyWeight_le (b M : \u2115) (e : Fin b \u2192 Fin (M + 1)) : dyadicTallyWeight b (fun i => (e i).val) \u2264 M * (2 ^ b - 1)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "dyadicTallyWeight_surj_interval",
       "qualified_name": "PaperProofs.ClaudeRefutation.dyadicTallyWeight_surj_interval",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1866,
+      "line": 1862,
       "signature": "theorem dyadicTallyWeight_surj_interval {b M : \u2115} (hM : 1 \u2264 M) {s : \u2115} (hs : s \u2264 M * (2 ^ b - 1)) : \u2203 e : Fin b \u2192 Fin (M + 1), dyadicTallyWeight b (fun i => (e i).val) = s",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "dyadicTallyWeight_image_card",
       "qualified_name": "PaperProofs.ClaudeRefutation.dyadicTallyWeight_image_card",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1917,
+      "line": 1913,
       "signature": "theorem dyadicTallyWeight_image_card {b M : \u2115} (hM : 1 \u2264 M) : ((Finset.univ : Finset (Fin b \u2192 Fin (M + 1))).image (fun e : Fin b \u2192 Fin (M + 1) => dyadicTallyWeight b (fun i => (e i).val))).card = M * (2 ^ b - 1) + 1",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "claude_k5_tally_collapse_8_7",
       "qualified_name": "PaperProofs.ClaudeRefutation.claude_k5_tally_collapse_8_7",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1933,
+      "line": 1929,
       "signature": "theorem claude_k5_tally_collapse_8_7 : Fintype.card (Fin 8 \u2192 Fin 8) = 16777216 \u2227 ((Finset.univ : Finset (Fin 8 \u2192 Fin 8)).image (fun e : Fin 8 \u2192 Fin 8 => dyadicTallyWeight 8 (fun i => (e i).val))).card = 1786",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "claude_k6_prime_field_monomial_card_le",
       "qualified_name": "PaperProofs.ClaudeRefutation.claude_k6_prime_field_monomial_card_le",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 1981,
+      "line": 1977,
       "signature": "theorem claude_k6_prime_field_monomial_card_le (p N : \u2115) [Fact (Nat.Prime p)] : ((Finset.univ : Finset (Fin N)).image (fun s : Fin N => (fun x : ZMod p => x ^ s.val))).card \u2264 p",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "claude_k6_zmod17_monomial_collapse",
       "qualified_name": "PaperProofs.ClaudeRefutation.claude_k6_zmod17_monomial_collapse",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 2009,
+      "line": 2005,
       "signature": "theorem claude_k6_zmod17_monomial_collapse : ((Finset.univ : Finset (Fin 1786)).image (fun s : Fin 1786 => (fun x : ZMod 17 => x ^ s.val))).card = 17",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "claude_composed_tally_diff_pow",
       "qualified_name": "PaperProofs.ClaudeRefutation.claude_composed_tally_diff_pow",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 2045,
+      "line": 2041,
       "signature": "theorem claude_composed_tally_diff_pow {R : Type*} [CommRing R] (\u03be \u03b4 : R) {r : \u2115} (hr : 0 < r) : (\u03be ^ 2 - \u03be ^ 2) ^ r = 0 \u2227 (\u03be ^ 2 - (\u03be ^ 2 + \u03b4)) ^ r = (-\u03b4) ^ r",
       "axioms": [
         "propext"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "claude_187node_k1_finite_support_split",
       "qualified_name": "PaperProofs.ClaudeRefutation.claude_187node_k1_finite_support_split",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 2142,
+      "line": 2138,
       "signature": "theorem claude_187node_k1_finite_support_split (x h : \u2124) : (Tree.cons outer.code k1BranchData).size = 187 \u2227 Fm.ofTree outer.code = outer \u2227 strictOfTree outer.code = outer \u2227 (\u2200 p : List Bool, p \u2260 [] \u2192 k1FiniteTheta p = 0) \u2227 (\u2200 (v\u2080 v\u2081 : \u2124) (p : List Bool), p \u2260 [false] \u2192 p \u2260 [true, false] \u2192 k1FiniteBillVal v\u2080 v\u2081 p = 0) \u2227 StrictEv k1FiniteTheta outer k1BranchData [] \u2227 \u2203 runs : List (Run \u2124), Ev k1FiniteTheta outer k1BranchData runs \u2227 runs.length = 2 \u2227 (\u2200 r \u2208 runs, r.cost = 10) \u2227 (\u2200 v\u2080 v\u2081 : \u2124, evalIntRuns (k1FiniteBillVal v\u2080 v\u2081) runs = v\u2080 ^ 2 - v\u2081) \u2227 evalIntRuns (k1FiniteBillVal x (x ^ 2 + h)) runs = -h",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "claude_187node_k1_dyadic_aliasing_masks_run_split",
       "qualified_name": "PaperProofs.ClaudeRefutation.claude_187node_k1_dyadic_aliasing_masks_run_split",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 2177,
+      "line": 2173,
       "signature": "theorem claude_187node_k1_dyadic_aliasing_masks_run_split {R : Type*} [CommRing R] (\u03be : R) : \u2203 l_st l_ev : List (Run \u2124), StrictEv k1FiniteTheta outer k1BranchData l_st \u2227 Ev k1FiniteTheta outer k1BranchData l_ev \u2227 l_st.length = 0 \u2227 l_ev.length = 2 \u2227 evalIntRuns k1FiniteMvBill l_st = 0 \u2227 evalIntRuns k1FiniteMvBill l_ev = (MvPolynomial.X (0 : Fin 2) : MvPolynomial (Fin 2) \u2124) ^ 2 - MvPolynomial.X (1 : Fin 2) \u2227 ((MvPolynomial.X (0 : Fin 2) : MvPolynomial (Fin 2) \u2124) ^ 2 - MvPolynomial.X (1 : Fin 2)) \u2260 0 \u2227 (let v := k1FiniteBillVal \u03be (\u03be ^ 2); v [true, false] = (v [false]) ^ 2 \u2227 evalIntRuns v l_st = 0 \u2227 evalIntRuns v l_ev = 0)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "ev_and_strictEv_probeToFm_exact",
       "qualified_name": "PaperProofs.ClaudeRefutation.ev_and_strictEv_probeToFm_exact",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 2297,
+      "line": 2293,
       "signature": "theorem ev_and_strictEv_probeToFm_exact {A : Type} [CommRing A] (\u03b8 : List Bool \u2192 A) (p : TreeProbe) (t : Tree) : Fm.ofTree (probeToFm p).code = probeToFm p \u2227 strictOfTree (probeToFm p).code = probeToFm p \u2227 Ev \u03b8 (probeToFm p) t [Run.det (p.length + 3) (if evalProbe p t then Tree.one else .nil)] \u2227 StrictEv \u03b8 (probeToFm p) t [Run.det (p.length + 3) (if evalProbe p t then Tree.one else .nil)]",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "no_shared_automaton_across_evaluators",
       "qualified_name": "PaperProofs.ClaudeRefutation.no_shared_automaton_across_evaluators",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 2398,
+      "line": 2394,
       "signature": "theorem no_shared_automaton_across_evaluators (\u03b8 : List Bool \u2192 \u2124) : (\u00ac \u2203 W : Tree \u2192 \u2115, (\u2200 l : List (Run \u2124), Ev \u03b8 outer (payload 0) l \u2192 W (Tree.cons outer.code (payload 0)) = l.length) \u2227 (\u2200 l : List (Run \u2124), StrictEv \u03b8 outer (payload 0) l \u2192 W (Tree.cons outer.code (payload 0)) = l.length)) \u2227 (\u00ac \u2203 V : Tree \u2192 \u2124, (\u2200 l : List (Run \u2124), Ev \u03b8 outer (payload 0) l \u2192 V (Tree.cons outer.code (payload 0)) = weightSum l) \u2227 (\u2200 l : List (Run \u2124), StrictEv \u03b8 outer (payload 0) l \u2192 V (Tree.cons outer.code (payload 0)) = weightSum l)) \u2227 (\u00ac \u2203 W : Tree \u2192 \u2115, (\u2200 l : List (Run \u2124), Ev k1FiniteTheta outer k1BranchData l \u2192 W (Tree.cons outer.code k1BranchData) = l.length) \u2227 (\u2200 l : List (Run \u2124), StrictEv k1FiniteTheta outer k1BranchData l \u2192 W (Tree.cons outer.code k1BranchData) = l.length)) \u2227 (\u00ac \u2203 P : Tree \u2192 MvPolynomial (Fin 2) \u2124, (\u2200 l : List (Run \u2124), Ev k1FiniteTheta outer k1BranchData l \u2192 P (Tree.cons outer.code k1BranchData) = evalIntRuns k1FiniteMvBill l) \u2227 (\u2200 l : List (Run \u2124), StrictEv k1FiniteTheta outer k1BranchData l \u2192 P (Tree.cons outer.code k1BranchData) = evalIntRuns k1FiniteMvBill l))",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "claude_29node_input_independent_split",
       "qualified_name": "PaperProofs.ClaudeRefutation.claude_29node_input_independent_split",
       "file": "PaperProofs/ClaudeRefutation.lean",
-      "line": 2452,
+      "line": 2448,
       "signature": "theorem claude_29node_input_independent_split : (Tree.cons outerFixed29.code .nil).size = 29 \u2227 Fm.ofTree outerFixed29.code = outerFixed29 \u2227 strictOfTree outerFixed29.code = outerFixed29 \u2227 \u2200 (\u03b8 : List Bool \u2192 \u2124) (x y : Tree), \u2203 l_ev l_st : List (Run \u2124), Ev \u03b8 outerFixed29 y l_ev \u2227 StrictEv \u03b8 outerFixed29 x l_st \u2227 (\u2200 r \u2208 l_ev, r.cost = 4) \u2227 weightSum l_ev = 1 \u2227 weightSum l_st = 0",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "0b7240ff41cf09a7c5883007ea1e9e7b64bedd0664b881f953a4391edb8df2ee"
+      "file_sha256": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf"
     },
     {
       "name": "mvPoly_eq_zero_of_eval_zero_on_infinite_grid",
