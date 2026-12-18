@@ -1,0 +1,41 @@
+{
+  "upload_type": "software",
+  "title": "The-Map-Is-Not-the-Territory-Lean: 126 Lean 4 Theorems Auditing Specification Fidelity in Claude's VP != VNP and OpenAI's N^(9/4) Releases",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Meucci, Shiva"
+    }
+  ],
+  "description": "Self-contained Lean 4 formal verification suite (126 zero-sorry, zero-native_decide theorems over Mathlib4 across ClaudeRefutation.lean, OpenAIRefutation.lean, and PermanentBoundaries.lean) and LaTeX manuscript bundle accompanying 'The Map Is Not the Territory: When Zero-sorry Lean Proofs Quietly Change the Theorem in Claude's VP != VNP and OpenAI's N^(9/4) Releases' (https://doi.org/10.5281/zenodo.25391003).",
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25391003",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25364915",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25366145",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ],
+  "keywords": [
+    "VP vs VNP",
+    "matrix multiplication exponent",
+    "algebraic complexity",
+    "Lean 4",
+    "Mathlib4",
+    "formal verification",
+    "specification fidelity",
+    "permanent"
+  ]
+}

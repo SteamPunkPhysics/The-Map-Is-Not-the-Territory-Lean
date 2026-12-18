@@ -1,0 +1,83 @@
+{
+  "format": "paper_release.upstream_ns1_spans.v1",
+  "release": "11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+  "upstream_repo": "https://github.com/anthropics/formal-math",
+  "file": "vp-vnp/NS1/Machine.lean",
+  "url": "https://github.com/anthropics/formal-math/blob/11b6c7e3c927df2658f513b6b68ea7f8929c62c5/vp-vnp/NS1/Machine.lean",
+  "license": "Apache-2.0",
+  "copyright": "Copyright 2026 Anthropic, PBC",
+  "local_target": "PaperProofs/ClaudeRefutation.lean",
+  "basis": "Rendered primary source from anthropics/formal-math commit 11b6c7e3c927df2658f513b6b68ea7f8929c62c5 (vp-vnp/NS1/Machine.lean). For each of the 10 declarations below, the whitespace-stripped upstream character string from the declaration header through its final defining equation or constructor is verified against its exact SHA-256 digest (Fm.ofTree covers all defining equations prior to its termination proof).",
+  "declarations": [
+    {
+      "name": "Tree.hd",
+      "html_lines": [970, 974],
+      "prefix": "defhd:Tree→Tree|nil=",
+      "length": 34,
+      "sha256_ignoring_whitespace": "5b5940218711ae7124a47778624b33e8f30741d4f64879c2714089fffccd348c"
+    },
+    {
+      "name": "Tree.tl",
+      "html_lines": [978, 982],
+      "prefix": "deftl:Tree→Tree|nil=",
+      "length": 34,
+      "sha256_ignoring_whitespace": "356a4d88f98bcb0adae502218a343a64c0c4affb2f942b8848d4155e522c491c"
+    },
+    {
+      "name": "Tree.len",
+      "html_lines": [993, 997],
+      "prefix": "deflen:Tree→ℕ|nil=>0",
+      "length": 36,
+      "sha256_ignoring_whitespace": "9dd7537c15a7262f1fe27de8aa9a9ab0af51ee2a468da3746390acd15fd7dc48"
+    },
+    {
+      "name": "Tree.num",
+      "html_lines": [1017, 1021],
+      "prefix": "defnum:ℕ→Tree|0=>nil",
+      "length": 39,
+      "sha256_ignoring_whitespace": "00fb8c79a27ceb13696716da4c128fcbbdd4e51018fbc175865763118c525e68"
+    },
+    {
+      "name": "Fm.code",
+      "html_lines": [1152, 1173],
+      "prefix": "defcode:Fm→Tree|quot",
+      "length": 327,
+      "sha256_ignoring_whitespace": "57e8380e64ea16fe3af5df96b2e92dede64031f4b978e532133a1c2ac8443bb4"
+    },
+    {
+      "name": "Fm.ofTree",
+      "html_lines": [1177, 1207],
+      "prefix": "defofTree:Tree→Fm|.n",
+      "length": 275,
+      "sha256_ignoring_whitespace": "10051671e59b1c28ed11ce75dde8721f0a9b9d20afa8ea72c3b19ad39e69b2a1"
+    },
+    {
+      "name": "Run.seq",
+      "html_lines": [1278, 1278],
+      "prefix": "defseq(rs:RunA):RunA",
+      "length": 68,
+      "sha256_ignoring_whitespace": "66622e219b9dd2d85797c83e0520b1f738bc9220ba2fcb6a302a0241ff826d11"
+    },
+    {
+      "name": "Run.tick",
+      "html_lines": [1282, 1282],
+      "prefix": "deftick(r:RunA)(o:Tr",
+      "length": 54,
+      "sha256_ignoring_whitespace": "8c8a04ca441907c496e3fdbba533711467515ccbab99478281ebadf07203d548"
+    },
+    {
+      "name": "Run.det",
+      "html_lines": [1286, 1286],
+      "prefix": "defdet(k:ℕ)(o:Tree):",
+      "length": 36,
+      "sha256_ignoring_whitespace": "ea35d584b9c4ff3ab280936b1c4b30973b817c17f549c5337c6a4d0db0c71c91"
+    },
+    {
+      "name": "Ev",
+      "html_lines": [1291, 1324],
+      "prefix": "inductiveEv(θ:ListBo",
+      "length": 1070,
+      "sha256_ignoring_whitespace": "f8a6fbb096f24bcebe82a42fd641aad9249c087be7bfd84a9aa52ec9df0a13d7"
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{codebg}{RGB}{248,249,251}
+\definecolor{codeframe}{RGB}{215,220,228}
+\definecolor{leanblue}{RGB}{20,75,145}
+\definecolor{ckw}{RGB}{135,30,110}
+\definecolor{ccomment}{RGB}{90,105,115}
+
+\ifdefined\HEXAGONBUILD
+\hypersetup{
+  pdftitle={The Map Is Not the Territory: When Zero-sorry Lean Proofs Quietly Change the Theorem in Claude's VP != VNP and OpenAI's N\textasciicircum 9/4 Releases},
+  pdfauthor={Shiva Meucci; Gemini 4 Carbon; GPT 6.2 Astra},
+  pdfkeywords={VP versus VNP, matrix multiplication exponent, algebraic complexity, permanent, specification fidelity, Lean 4, Mathlib, arithmetic circuits, finite fields}
+}
+\else
+\hypersetup{
+  pdftitle={The Map Is Not the Territory: When Zero-sorry Lean Proofs Quietly Change the Theorem in Claude's VP != VNP and OpenAI's N\textasciicircum 9/4 Releases},
+  pdfauthor={Shiva Meucci},
+  pdfkeywords={VP versus VNP, matrix multiplication exponent, algebraic complexity, permanent, specification fidelity, Lean 4, Mathlib, arithmetic circuits, finite fields}
+}
+\fi
+
+\lstdefinestyle{cleanblock}{
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{ckw}\bfseries,
+  commentstyle=\color{ccomment}\itshape,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  mathescape=true,
+  aboveskip=6pt,
+  belowskip=6pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt
+}
+
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\leanref}[1]{{\color{leanblue}\texttt{\begingroup\def\_{\textunderscore\allowbreak}#1\endgroup}}}
+
+\title{\textbf{The Map Is Not the Territory: When Zero-\texttt{sorry} Lean Proofs Quietly Change the Theorem in Claude's $\mathrm{VP}\neq\mathrm{VNP}$ and OpenAI's $N^{9/4}$ Releases}}
+
+\ifdefined\HEXAGONBUILD
+\author{Shiva Meucci \and Gemini 4 Carbon \and GPT 6.2 Astra}
+\else
+\author{Shiva Meucci}
+\fi
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{quote}\small
+\emph{\textquotedblleft The map is not the territory.\textquotedblright} --- Alfred Korzybski~(1933). Neither a prose narrative that misdescribes its compiled formal code, nor a formal system whose locally meshing definitions fail to capture the intended reality, can substitute the map for the territory.
+\end{quote}
+
+\begin{abstract}
+A formal proof can compile with zero \texttt{sorry}s and still not prove the theorem claimed in prose. Across 126 zero-\texttt{sorry}, zero-\texttt{native\_decide} Lean~4 theorems (\texttt{Mathlib4}~\cite{mathlib}; 237 distinct with~\cite{companion_matrix}), we expose one specification failure in two frontier-AI complexity releases: when formalizing a printed claim hits an obstruction, Lean quietly swaps the machine, gate counter, or division model under the prose.
+
+\textbf{1.~Claude's $\mathrm{VP}\neq\mathrm{VNP}$~\cite{claude,statement}:} Section~I.2 defers Proposition~I.1 to Lean while Appendix~Q swaps Section~I.1's strict unary tags for right-spine decoding (\texttt{Fm.ofTree}). Under opcode~$6$, identical canonical programs diverge in output ($0$ vs.\ $1$ at $29$/$31$ nodes; $0$ vs.\ $2^{k+1}$), halting ($53$ nodes), and K.1 run sets ($187$ nodes, aliasing $X_0^2 - X_1 \neq 0$ to $0$), barring any shared automaton or data-only rewrite. Bridging canonical rays to Lemma~K.3's $\Phi = W_b(Y)$ is $\mathrm{VNP}$-hard, and our $O(N^3 L)$ row-affine DAG repair cannot rescue Section~I.1 (upstream~\cite{issue} drops $\Phi = W_b$).
+
+\textbf{2.~OpenAI's $\omega_F = 9/4$~\cite{squareexponent,openaimath}:} Corollary~1.2 prints a $\lceil n^{9/4}/2\rceil$ \emph{nonscalar} $\times,\div$ bound over every field $F$, passing to $\overline{F}$ in Lemma~2.4 because over $\F_q$ divisors $X_{0,0}^q - X_{0,0}\neq 0$ vanish everywhere, $\F_q$-Zariski border rank collapses to rank, and $\overline{F}$-rank fails to descend ($\rank_{\F_4}=2 < 3=\rank_{\F_2}$). Yet Lean's \texttt{productQuotientCount} charges $+1$ per scalar $c\cdot x, x/c$, \texttt{MatrixExponent.lean} drops $\div$ and leaves $\lceil n^{9/4}/2\rceil$ unformalized (\texttt{lean/docs/379.md:69}), and \texttt{FormalCorrect} bounds only indeterminate syntax---delineated by our Cartesian-grid and $\le 25n^2$ Sidon/port permanent cliffs~\cite{companion_matrix}. A compiled proof certifies the map; the claim lives in the territory.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction: Two Kinds of Language, Local vs.\ Global Coherence, and Specification Fidelity}
+\label{sec:intro}
+
+Humans have two sorts of language. The first is our common spoken ``meaning-bearing'' language, and the second kind comprises the various formalized ``local-coherence-assuring'' languages. Mathematics is the oldest of this second type, and now we have programming languages and specifically Lean.
+
+Spoken language is too flexible and multi-definitional to stop nonsensical local structures from being constructed, such as ``this sentence is false,'' whereas mathematics and formal proof languages are like physical gears. Their definitions are so unitary as to be usable like machine parts: put one gear against another and it either fits or it does not. When the gears mesh, turning one requires the other to turn.
+
+However, local meshing does not assure that a machine put together from well-fitting parts will accomplish anything valuable. One can attempt to assemble a car engine and, even though each of the thousands of parts appears to fit together locally, it can still fail to run. A computer program can compile and fail to actually accomplish the thing the programmer intended, and mathematics can be well assembled and fail to describe the real world.
+
+The prose of a mathematical proof attempts to bridge this gap and allow a slightly larger area of coherence. Thus it is much like Figure~\ref{fig:gears}: widening the frame allows us to more easily detect a global obstruction analogous to the fact that an even loop of gears can all turn together whereas an odd number cannot. We use prose proofs to help bridge the gap between assuring that every tree is truly a tree and being able to understand the whole flow of the forest.
+
+However, only the use of meaning-bearing language such as spoken word or prose is capable of the level of flexibility required to effectively convey concepts of the whole forest. Thus only by the use of meaning-bearing language can one convey something as broad as pointing out that an assembled engine may not run. These simple meaning-bearing statements are too broad for specific mechanical application, yet they alone can address larger-scale global coherence.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{gears_local_vs_global.jpg}
+  \caption{\textbf{Local meshing vs.\ global coherence.} Within the left window of six meshing gears, every adjacent pair fits and turns freely---analogous to locally type-checked formal steps. Expanding the frame (right) reveals a closed loop of $13$ gears (an odd cycle), violating global rotational coherence despite $100\%$ pairwise local meshing.}
+  \label{fig:gears}
+\end{figure}
+
+\subsection{When the Prose Bridge Fractures: Dual Frontier AI Case Studies on \texorpdfstring{$\mathrm{VP}\neq\mathrm{VNP}$}{VP != VNP} and \texorpdfstring{$\omega_F = 9/4$}{omega\_F = 9/4}}
+
+Note the two distinct failure levels separated by Figure~\ref{fig:gears} and our engine analogy: Lean's kernel \emph{does} verify global formal consistency across every compiled proof chain (catching any internal odd-cycle contradiction inside the code), yet it cannot verify that the globally consistent machine assembled in Lean actually matches the engine drawn in the author's prose---nor whether that formal specification models the intended computational reality. Within two days in late November~2026, two flagship frontier-AI mathematics releases---Claude's preprint and Lean~4 repository asserting $\mathrm{VP}\neq\mathrm{VNP}$ over every field~\cite{claude,statement} (November~23, 2026) and OpenAI's preprint and Lean~4 repository asserting $\omega_F = 9/4$ and a finite-$n$ $\lceil n^{9/4}/2\rceil$ nonscalar gate lower bound over every field~\cite{squareexponent,openaimath} (November~24, 2026)---independently illustrated what happens when that specification bridge between meaning-bearing prose and compiled formal code fractures. Readers of manuscripts backed by Lean repositories rely on the contract that \emph{the definitions and theorems printed in the prose map specify the same mathematical objects compiled in the formal territory}.
+
+In \textbf{Case Study~I} (Anthropic's repository~\cite{statement}), top-level \texttt{Statement.lean} imports only \texttt{Mathlib} and states circuit lower bounds for the permanent and Hamiltonian cycle without mentioning any internal automaton or polynomial accelerator. Inside the 70-page printed paper~\cite{claude}, the proof splits spectral prices into a \emph{flat} branch (clique tensor contraction in equation~(2.1) and Appendix~E, whose spectral-flat premise was also supplied externally by OpenAI's Euclidean-price theorem~\cite{prices}) and a \emph{contracting} branch built on the nondeterministic tree-program machine \texttt{NS1} (Appendix~I) and permanent-based word-polynomial accelerators (Appendices~J--K). Section~I.2 outsources exactness of Proposition~I.1 exclusively to Lean (\emph{``that the automaton is exact is proved only in the Lean development (Appendix~Q),''} p.~49), while Appendix~Q (pp.~69--70) lists fifteen statement differences and six proof-route differences---disclosing that Lean's \texttt{Fm.ofTree} decodes construct tags by right-spine list length (failing only above~$10$) and that \texttt{lem\_circuit\_phi} states only what is used of $\Phi$ rather than the printed word sum---before asserting: \emph{``The theorems follow the present text, up to the differences listed.''}
+
+In \textbf{Case Study~II} (OpenAI's repository~\cite{openaimath}, whose repository history notes record that its bundled PDFs are \emph{``raw research data''} at roughly $42\%$ formalization coverage), the printed paper~\cite{squareexponent} explicitly includes \emph{finite fields} in its formal rational division-circuit model (Section~1, p.~1) and proclaims for every $n \ge 2$ and every field $F$ that multiplying two $n\times n$ matrices requires at least $\lceil n^{9/4}/2\rceil$ nonscalar multiplication or division gates while linear operations (including scalar multiplications and divisions) are free (Abstract, Section~1, and Corollary~1.2). Because finite fields obstruct ground-field regular-point evaluation, ground-field Zariski border rank, and $\overline{F}\to F$ rank descent (formalized constructively in Section~\ref{sec:openai}), printed Section~1.1, Lemma~2.4, and Corollary~1.2's proof pass to the infinite algebraic closure $\overline{F}$ ($\rank_{\overline{F}}(T_s) \le 2q$ for $q$ nonscalar $\times,\div$ gates). Yet rather than formalizing that printed nonscalar Lemma~2.4 or finite-$n$ Corollary~1.2, the compiled Lean modules substitute an all-gate counter (\texttt{product\allowbreak QuotientCount} in \texttt{CircuitRank\allowbreak Specialization.lean}, charging $+1$ for every free scalar $c\cdot x$ and $x/c$) or a division-free $+,-,\times$ total-cost model (\texttt{Comparator\allowbreak Challenges/\allowbreak MatrixExponent.lean}), leaving the headline finite-$n$ $\lceil n^{9/4}/2\rceil$ nonscalar bound unformalized (\texttt{lean/docs/379.md:69}).
+
+\begin{table}[htbp]
+\centering
+\caption{Equal-billing structural parallel between the prose--Lean specification fractures audited in Case Study~I (Claude's $\mathrm{VP}\neq\mathrm{VNP}$~\cite{claude,statement}) and Case Study~II (OpenAI's $\omega_F = 9/4$~\cite{squareexponent,openaimath}).}
+\label{tab:dual-case-studies}
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+Release \& Locus & Printed Prose Map & Compiled Lean~4 Territory & Machine-Checked Consequence \\
+\midrule
+Claude $\mathrm{VP}\neq\mathrm{VNP}$: \S I.1--I.2 \& App.~Q (\texttt{NS1}) & Strict unary tags $u(0),\dots,u(10)$; any other left tag $\mapsto\mathsf{fail}$; Prop.~I.1 deferred to Lean. & \texttt{Fm.ofTree} checks only right-spine \texttt{len o <= 10}, ignoring arbitrary left subtrees. & Opcode~$6$ ($\mathsf{run}$) splits values ($0$ vs.\ $1$, $2^{k+1}$), halting ($53$ nodes), \& K.1 runs; no shared automaton or data-only tree repair (\S\ref{sec:decoder}). \\
+\addlinespace[2pt]
+Claude $\mathrm{VP}\neq\mathrm{VNP}$: Display~(2.2) \& Lemma~K.3 & Circuit $\Phi$ defined as multivariate canonical word polynomial $W_b(Y)$. & \texttt{lem\_\allowbreak circuit\_\allowbreak phi} proves only indicator values, degree $\le N$, \& literal count (\texttt{hline} on $t c_w$). & Black-box completion from ray agreement extracts $\per(X)$ in $O(n^2)$ gates; row-affineness enables $O(N^3 L)$ DAG repair (\S\ref{sec:k3}). \\
+\addlinespace[2pt]
+OpenAI $\omega_F = 9/4$: \S 1, Lemma~2.4 \& Cor.~1.2 & Over \emph{every} field $F$ (incl.\ $\F_q$), $q$ \emph{nonscalar} $\times,\div$ gates ($c\cdot x, x/c$ free) $\implies \rank_{\overline{F}}(T_s)\le 2q \implies \lceil n^{9/4}/2\rceil$. & Lean proves $\rank_{\overline{F}}(T_s)\le 2\cdot\texttt{product\allowbreak Quotient\allowbreak Count}$ (charging $c\cdot x, x/c$); $\lceil n^{9/4}/2\rceil$ unformalized. & Unbounded $0$-vs.-$m$ scalar $\times,\div$ cost gap; $X_{0,0}^q - X_{0,0}\neq 0$ blocks $\F_q$ eval; $\rank_{\F_4}(T)=2 < 3=\rank_{\F_2}(T)$ (\S\ref{sec:openai}). \\
+\addlinespace[2pt]
+OpenAI $\omega_F = 9/4$: \S 1.1 Border Rank \& \texttt{Matrix\allowbreak Exponent} & Rational $\div$ circuits; border rank via Zariski closure over $\overline{F}$; Cor.~1.3 $1/2\le\alpha_F\le 2/3$. & Challenge omits $\div$ \& border rank, charges $1$ per $+,-,\times$ under \texttt{Formal\allowbreak Correct}; $\alpha_F=1/2$. & Ground-field $\F_q$ Zariski border rank collapses to rank; \texttt{Formal\allowbreak Correct} diverges from pointwise $\F_q$ \& Models~2--3 (\S\ref{sec:openai}--\ref{sec:boundaries}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Summary of Machine-Checked Audit Results and Verification Coverage}
+
+Across Sections~\ref{sec:decoder}--\ref{sec:boundaries}, our Lean~4 audit (\texttt{leanprover/lean4:v4.28.0-rc1}, pinned to \texttt{mathlib4}~\cite{mathlib} commit \texttt{507f18fc\allowbreak 9044549f\allowbreak c730d8d0\allowbreak 270521e3\allowbreak b090360a}; 126 public theorems across 3 modules with zero \texttt{sorry}s, zero \texttt{native\_decide}, and zero custom axioms; 237 distinct theorems jointly with Companion Paper~2's 118 theorems~\cite{companion_matrix}; complete declaration concordance in Table~\ref{tab:lean-map} of Section~\ref{sec:repro}) establishes four results:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Case Study~I, Part~A --- Claude's dynamic $\mathsf{run}$ splits and missing Proposition~I.1 proof (\S\ref{sec:decoder}):} Retreating to \texttt{Statement.lean} opacity or Appendix~Q abandons Section~I.1's printed strict-unary machine, leaving Proposition~I.1 for the printed machine unproved in both prose and Lean. Under dynamic opcode~$6$ ($\mathsf{run}$), statically identical canonical programs diverge in output ($29$ and $31$ nodes; $0$ vs.\ $2^{k+1}$), halting ($53$ nodes), and Definition~K.1 run sets ($187$ nodes, masked by K.5--K.6 aliasing), while machine-executed $\mathsf{run}$-free probes rule out any data-only tree rewrite.
+  \item \textbf{Case Study~I, Part~B --- Lemma~K.3 completion hardness, shared-DAG repair, and flat-branch Walsh bounds (\S\ref{sec:k3}):} Reconstructing printed $W_b(Y)$ from canonical-ray agreement alone extracts $\per(X)$ ($\mathrm{VNP}$-hard for $\operatorname{char}\neq 2$), whereas row-affineness enables a division-free $O(N^3 L)$ shared-DAG series repair---demonstrating what proving $\Phi = W_b$ requires without rescuing Section~I.1's broken evaluator---followed by two-hub Walsh contractions and $b$-hub scaling in Claude's flat branch.
+  \item \textbf{Case Study~II --- OpenAI's scalar-gate cost fracture, unformalized finite-$n$ bound, and finite-field obstructions (\S\ref{sec:openai}):} Over every finite field $F$, valid nonzero formal divisors $X_{0,0}^{|F|} - X_{0,0}\neq 0$ leave zero regular ground-field evaluation points, ground-field Zariski border rank collapses to ordinary rank, and $\rank_{\F_4}(T)=2 < 3=\rank_{\F_2}(T)$ proves $\overline{F}$-rank upper bounds do not descend to $F$---explaining why printed Section~1.1 and Lemma~2.4 pass to $\overline{F}$---while scalar $\times,\div$ chains expose an unbounded $0$-vs.-$m$ gap between printed nonscalar cost and Lean's \texttt{productQuotientCount}, leaving finite-$n$ $\lceil n^{9/4}/2\rceil$ unformalized and separating \texttt{FormalCorrect} syntax from pointwise evaluation.
+  \item \textbf{Algebraic forcing boundaries and philosophical synthesis (\S\ref{sec:boundaries}--\S\ref{sec:discussion}):} Infinite Cartesian-grid rational forcing and our $\le 25n^2$ parabola Sidon / degree-3 port permanent cliffs separate indeterminate lower bounds from Companion Paper~2's matrix engines~\cite{companion_matrix}, leading directly into Section~\ref{sec:discussion}'s analysis of why formalization cannot stand without human analogy and whole-system comprehension.
+\end{enumerate}
+
+% ============================================================================
+\section{Case Study~I (Part~A): Claude's \texttt{NS1} Decoder Splits, Transfer Limits, and K.5--K.6 Aliasing}
+\label{sec:decoder}
+
+In plain terms, why do the printed manuscript and the released Lean code compute different functions even when given the exact same compiled program? Both decoders agree on static compiled source code because the compiler emits only clean unary opcode tags. The fracture occurs at runtime inside opcode~$6$ ($\mathsf{run}$), which executes runtime input data trees dynamically as code: the printed machine rejects any malformed tag containing non-empty left branches, whereas Lean's decoder checks only a tag's right-spine list length and ignores arbitrary subtrees on the left---causing identical valid inputs to halt cleanly with $0$ in print while outputting $1$, $4{,}096$, or looping forever in Lean.
+
+Formally, in Section~I.1 of~\cite{claude}, binary trees $t \in \mathsf{Tree}$ generated by $\mathsf{nil}$ and $\mathsf{cons}(a,b)$ serve simultaneously as data values and as executable program syntax. Section~I.1 defines the eleven construct numbers $0,\dots,10$ as strict unary trees $u(0)=\mathsf{nil}$ and $u(k+1)=\mathsf{cons}(\mathsf{nil}, u(k))$, mapping any pair $\mathsf{cons}(o, a)$ whose opcode tag $o$ is not one of $u(0),\dots,u(10)$ to $\mathsf{fail}$ (formalized faithfully as $\mathsf{strictOfTree}$ and $\mathsf{StrictEv}$ in \texttt{ClaudeRefutation.lean}).
+
+By contrast, Anthropic's released \texttt{Fm.ofTree} (\texttt{vp-vnp/NS1/Machine.lean}, verified across all 10 core declaration spans via whitespace-normalized SHA-256 against \texttt{lean/upstream\_ns1\_spans.json}) measures only right-spine length $\operatorname{len}(\mathsf{nil})=0$, $\operatorname{len}(\mathsf{cons}(\_,b))=\operatorname{len}(b)+1$ and dispatches whenever $\operatorname{len}(o) \le 10$, ignoring arbitrarily complex non-empty left subtrees inside an opcode tag (Table~\ref{tab:tag-spec}).
+
+\begin{table}[htbp]
+\centering
+\caption{Side-by-side specification check of opcode-tag decoding in Section~I.1 (pp.~48--49 of~\cite{claude}), our faithful transcription \texttt{strictOfTree}, and Anthropic's released \texttt{Fm.ofTree} (Appendix~Q, p.~69).}
+\label{tab:tag-spec}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+Specification Layer & Tag Rule on Pair $\mathsf{cons}(o, a)$ & Behavior on Non-Unary Tag $o = \mathsf{cons}(h, u(k))$ ($h \neq \mathsf{nil}$, $k \le 9$) \\
+\midrule
+Printed Section~I.1~\cite{claude} & Numbers $0,\dots,10$ are strict unary $u(0)=\mathsf{nil}$, $u(k+1)=\mathsf{cons}(\mathsf{nil},u(k))$; any other $o$ maps to $\mathsf{fail}$. & Rejects ($h \neq \mathsf{nil} \implies o \notin \{u(0),\dots,u(10)\}$) $\to$ $\mathsf{fail}$ ($0$ accepting runs). \\
+\addlinespace[2pt]
+\texttt{strictOfTree} (\texttt{StrictEv}) & \texttt{unary? (cons a b)} requires \texttt{a = nil} recursively; \texttt{none} or $>10 \mapsto \texttt{.fail}$. & \texttt{unary? o = none} $\to$ \texttt{.fail} ($0$ accepting runs). \\
+\addlinespace[2pt]
+Released \texttt{Fm.ofTree} (\texttt{Ev}) & \texttt{len (cons \_ b) = len b + 1}; ignores left child \texttt{\_}, failing only if \texttt{len o > 10}. & Wildcard drops $h$; dispatches construct $k+1$ ($1$, $2^{k+1}$, or $\infty$ runs). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{theorem}[Printed--formal decoder divergence on valid canonical inputs; Lean: \leanref{claude\_31node\_value\_split}, \leanref{no\_shared\_automaton\_across\_evaluators} et al.]
+\label{thm:decoder-split}
+Let $h = \mathsf{cons}(\mathsf{nil},\mathsf{nil})$ and $p_k = \mathsf{cons}(\mathsf{cons}(h, u(k)), \mathsf{nil})$. Every outer program below is a valid static formula produced by \texttt{Fm.code} and decodes to the \emph{exact same} abstract syntax tree under both $\mathsf{Fm.ofTree}$ and $\mathsf{strictOfTree}$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]
+  \item \textbf{Canonical scalar value splits ($0$ vs.\ $1$ on $29$-node input-independent and $31$-node external-code witnesses):} For $\mathsf{outer} = \mathsf{run}(\mathsf{id}, \mathsf{quote}(\mathsf{nil}))$ and external argument $p_0$, the canonical preorder instance $\mathsf{cons}(\mathsf{outer.code}, p_0)$ has $31$ nodes: both machines halt within $4$ steps with empty constant tallies (satisfying $\tau$-plainness in Proposition~I.1 and Definition~K.1 for every $\tau \ge 4$), yet printed $\mathsf{StrictEv}$ decodes $p_0$ to $\mathsf{fail}$ and yields run sum $\operatorname{sum}(z)=0$, whereas released $\mathsf{Ev}$ ignores the non-nil head $h$, executes $\mathsf{id}$ on $\mathsf{nil}$, and yields $1$. Even more sharply, quoting $p_0$ inside the fixed outer program $P_{29} = \mathsf{run}(\mathsf{quote}(p_0),\mathsf{quote}(\mathsf{nil}))$ ($|P_{29}.\mathsf{code}|=27$, $29$ nodes paired with $\mathsf{nil}$) yields $\operatorname{sum}_{\mathrm{StrictEv}}(P_{29}, x) = 0 \neq 1 = \operatorname{sum}_{\mathrm{Ev}}(P_{29}, y)$ for \emph{every} pair of external input arguments $x,y\in\mathsf{Tree}$ (\leanref{claude\_29node\_input\_independent\_split}), ruling out even a program-dependent argument rewrite while keeping the outer program fixed. Consequently, no single unchanged weighted automaton---whether tracking run counts, integer weights, or bivariate bill polynomials---can satisfy Proposition~I.1's exactness equation across both evaluators (\leanref{no\_shared\_automaton\_across\_evaluators}).
+  \item \textbf{Exponential nondeterministic split ($0$ vs.\ $2^{k+1}$):} Define $\mathsf{iterOuter}(0)=\mathsf{outer}$ and $\mathsf{iterOuter}(k+1)=\mathsf{cons}(\mathsf{outer},\allowbreak \mathsf{iterOuter}(k))$ (evaluating sequentially via \texttt{Fm.cons}). On argument $p_6$ (right-spine length $7$, opcode $\mathsf{guess}$), printed $\mathsf{StrictEv}$ yields $0$ accepting runs (weight sum $0$), whereas released $\mathsf{Ev}$ yields $2^{k+1}$ accepting runs of total weight $2^{k+1}$ over $\Z$ ($0$ vs.\ $4{,}096$ at $k=11$, $417$ nodes).
+  \item \textbf{Short-instance halting and plainness split ($53$ nodes):} For $\mathsf{selfCall} = \mathsf{run}(\mathsf{id},\mathsf{id})$ and argument $\mathsf{selfData} = \mathsf{cons}(\mathsf{cons}(h, u(5)),\allowbreak \mathsf{cons}(\mathsf{id.code}, \mathsf{id.code}))$ ($53$ nodes), printed $\mathsf{StrictEv}$ fails dynamically on the non-unary tag $\mathsf{cons}(h,u(5))$ and halts cleanly with run list $[\,]$, whereas released $\mathsf{Ev}$ decodes $\mathsf{selfData}$ as $\mathsf{run}(\mathsf{id},\mathsf{id})$, re-invokes $\mathsf{selfData}$ on itself identically, and admits no finite evaluation derivation ($\neg\exists \ell,\; \mathsf{Ev}\,\theta\,\mathsf{selfCall}\,\mathsf{selfData}\,\ell$).
+  \item \textbf{Multivariate run-tally split masked by Definition~K.1's tied dyadic evaluation ($187$ nodes):} On a $187$-node Definition~K.1 instance using strictly finite-support valuations supported only on $\theta([\,])=-1$ and the two K.1 dyadic bill paths \texttt{[false]} ($[0]$, for $\xi^{2^0}$) and \texttt{[true,false]} ($[1,0]$, for $\xi^{2^1}$) (\leanref{claude\_187node\_k1\_finite\_support\_split}), printed $\mathsf{StrictEv}$ accepts $0$ runs (formal tally polynomial $0$), whereas released $\mathsf{Ev}$ accepts two $10$-step runs with exponent tallies $(2,0)$ (weight $+1$) and $(0,1)$ (weight $-1$), yielding nonzero bivariate tally polynomial $D(X_0,X_1) = X_0^2 - X_1 \neq 0 \in \Z[X_0,X_1]$. Under Definition~K.1's tied substitution $(X_0,X_1)=(\xi,\xi^2)$, both evaluators evaluate identically to $0$ (\leanref{claude\_187node\_k1\_dyadic\_aliasing\_masks\_run\_split}), separating immediately off-curve at $X_1 = \xi^2 + \delta$ ($D = -\delta$).
+\end{enumerate}
+\end{theorem}
+
+\noindent\begin{minipage}{\textwidth}
+\begin{lstlisting}[style=cleanblock]
+-- Excerpt from lean/PaperProofs/ClaudeRefutation.lean (0 sorry, Mathlib4)
+theorem claude_31node_value_split ($\theta$ : List Bool $\to$ $\mathbb{Z}$) :
+    (Tree.cons outer.code (payload 0)).size = 31 $\wedge$
+    Fm.ofTree outer.code = outer $\wedge$
+    strictOfTree outer.code = outer $\wedge$
+    ($\exists$ l_ev l_st : List (Run $\mathbb{Z}$),
+      Ev $\theta$ outer (payload 0) l_ev $\wedge$
+      StrictEv $\theta$ outer (payload 0) l_st $\wedge$
+      ($\forall$ r $\in$ l_ev, r.cost = 4) $\wedge$
+      weightSum l_ev = 1 $\wedge$
+      weightSum l_st = 0 $\wedge$
+      weightSum l_ev $\ne$ weightSum l_st)
+
+theorem claude_halting_promise_split {A : Type} [CommRing A] ($\theta$ : List Bool $\to$ A) :
+    (Tree.cons selfCall.code selfData).size = 53 $\wedge$
+    Fm.ofTree selfCall.code = selfCall $\wedge$
+    strictOfTree selfCall.code = selfCall $\wedge$
+    StrictEv $\theta$ selfCall selfData [] $\wedge$
+    $\neg$ $\exists$ l, Ev $\theta$ selfCall selfData l
+\end{lstlisting}
+\end{minipage}
+
+\begin{theorem}[Machine-executed read-only probes and impossibility of data-only repair; Lean: \leanref{ev\_and\_strictEv\_probeToFm\_exact}, \leanref{tree\_eq\_of\_forall\_probe\_eq}, \leanref{no\_universal\_data\_only\_repair}]
+\label{thm:no-rewrite}
+Define a finite read-only tree probe $p \in \mathsf{TreeProbe}$ as a finite sequence of $\mathsf{hd}$ and $\mathsf{tl}$ projections terminated by an emptiness test ($t = \mathsf{nil}$). Every probe $p$ compiles to an explicit $\mathsf{run}$-free formula $\mathsf{probeToFm}(p)$ whose encoding $\mathsf{probeToFm}(p).\mathsf{code}$ decodes identically under $\mathsf{Fm.ofTree}$ and $\mathsf{strictOfTree}$ and executes deterministically in $|p|+3$ steps inside \emph{both} $\mathsf{Ev}$ and $\mathsf{StrictEv}$ to output $\mathsf{Tree.one}$ if $\mathsf{evalProbe}(p,t)$ holds and $\mathsf{nil}$ otherwise (\leanref{ev\_and\_strictEv\_probeToFm\_exact}). Because any two finite binary trees agreeing on all read-only probes are identical ($t_1 = t_2$, \leanref{tree\_eq\_of\_forall\_probe\_eq}), any argument preprocessing map $\rho : \mathsf{Tree} \to \mathsf{Tree}$ preserving the outputs of the machine's own $\mathsf{run}$-free probe programs satisfies $\rho(t) = t$ for all $t \in \mathsf{Tree}$, leaving $\rho(p_0) = p_0$ and $\rho(\mathsf{selfData}) = \mathsf{selfData}$ unamended.
+\end{theorem}
+
+\paragraph{Specification Aliasing Under Proposition~K.5 and Theorem~K.6's Projections.}
+In~\cite{claude} (pp.~57--59), Lemma~K.4 tracks separate usage counters $e_i$ per bill name, after which Proposition~K.5 evaluates bill names along the tied dyadic powers $(\xi^{2^0},\dots,\xi^{2^{b-1}})$ and Theorem~K.6 reduces into a chosen finite residue field $E$. Because that multivariate-to-univariate projection has massive many-to-one fibers, univariate output equality along the tied curve cannot certify that two evaluators share the same accepting runs or multivariate tally sums---the exact mechanism of \emph{specification aliasing} demonstrated in Theorem~\ref{thm:decoder-split}(d) and Table~\ref{tab:aliasing-2x2} (even though Theorem~K.6's internal forward evaluation invokes no inverse):
+
+\begin{table}[htbp]
+\centering
+\caption{How Definition~K.1 and Proposition~K.5's tied dyadic evaluation $(X_0,X_1)=(\xi,\xi^2)$ masks the $187$-node runtime divergence (\leanref{claude\_187node\_k1\_dyadic\_aliasing\_masks\_run\_split}).}
+\label{tab:aliasing-2x2}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l c c c c@{}}
+\toprule
+Evaluator ($187$-node K.1) & Runs & Tally in $\Z[X_0,X_1]$ & Tied $(\xi,\xi^2)$ & Off-Curve $(\xi,\xi^2{+}\delta)$ \\
+\midrule
+Printed $\mathsf{StrictEv}$ (\S I.1) & $0$ & $0$ & $\mathbf{0}$ & $0$ \\
+Released $\mathsf{Ev}$ (\texttt{NS1}) & $2$ ($(2,0),{+}1$; $(0,1),{-}1$) & $\mathbf{X_0^2 - X_1 \neq 0}$ & $\mathbf{0}$ \emph{(aliased)} & $\mathbf{-\delta \neq 0}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{proposition}[Many-to-one dyadic and finite-field aliasing fibers in K.5--K.6; Lean: \leanref{claude\_k5\_tally\_collapse\_8\_7}, \leanref{claude\_k6\_zmod17\_monomial\_collapse}, \leanref{claude\_composed\_tally\_diff\_pow}]
+\label{prop:tally-collapse}
+For any $b \ge 0$ and $M \ge 1$, the tally box $\{0,\dots,M\}^b$ of size $(M+1)^b$ (\leanref{dyadic\_digit\_box\_card}) maps surjectively under $\operatorname{wt}_b(e) = \sum_{i=0}^{b-1} 2^i e_i$ onto $\{0,\dots,M(2^b-1)\}$ of size $M(2^b-1)+1$ (\leanref{dyadicTallyWeight\_image\_card}; e.g., $8^8 = 16{,}777{,}216 \to 1{,}786$ degrees at $(b,M)=(8,7)$, \leanref{claude\_k5\_tally\_collapse\_8\_7}), and specializing into any prime field $\F_p$ ($x^p=x$) leaves at most $p$ functions $\F_p\to\F_p$ (\leanref{claude\_k6\_prime\_field\_monomial\_card\_le}; $17$ over $\F_{17}$, \leanref{claude\_k6\_zmod17\_monomial\_collapse}), while the $r$-fold product of Theorem~\ref{thm:decoder-split}(d)'s discrepancy vanishes along $(\xi,\xi^2)$ yet equals $(-\delta)^r$ at $X_1 = \xi^2 + \delta$ (\leanref{claude\_composed\_tally\_diff\_pow}).
+\end{proposition}
+
+\begin{remark}[Why transfer back to Section~I.1's printed machine remains unproved]
+Because Theorem~\ref{thm:no-rewrite} rules out any probe-preserving data-only rewrite, transferring existential automaton exactness from Anthropic's length-tag evaluator to Section~I.1's strict-unary printed evaluator would require altering program or tape control (such as wrapping inputs in a cleanly tagged meta-interpreter and prefix controller while establishing run-weight, cost-budget, and fixed-program $G,D$ compatibility across Sections~J--K)---a construction absent from both~\cite{claude} and~\cite{statement}.
+\end{remark}
+
+% ============================================================================
+\section{Case Study~I (Part~B): Claude's Lemma~K.3 Ray Completion, \texorpdfstring{$O(N^3 L)$}{O(N\textasciicircum 3 L)} DAG Repair, and Flat-Branch Walsh Bounds}
+\label{sec:k3}
+
+\subsection{Permanent-Hard Canonical-Ray Completion vs.\ Row-Affine Shared-DAG Repair}
+
+In the printed proof of conditional Lemma~K.3 of~\cite{claude} (pp.~56--57; see also overview display~(2.2)), for words $w \in A^{<N}$ of length $|w|<N$ encoded by one-hot row-indicator matrices $c_w$ (with end-of-word marker $\#$ placed in row $|w|$), the intermediate circuit $\Phi$ is written as the weighted canonical word polynomial
+\begin{equation}\label{eq:wb}
+  W_b(Y) \;=\; \sum_{|w|<N} b(w)\, Y_{|w|,\#} \prod_{i<|w|} Y_{i,w_i}.
+\end{equation}
+In Anthropic's repository, three distinct levels of equality appear: (1)~public \texttt{lem\_circuit\_phi} states agreement at canonical indicator points $c_w$ ($t=1$), a degree bound $\le N$, and a literal budget; (2)~its proof-local identity \texttt{hline} establishes polynomial agreement along every canonical ray $t c_w$; and (3)~the printed formula~\eqref{eq:wb} asserts a global multivariate polynomial identity. Off-ray, $P_{\mathrm{clause}}(Y)$ and printed $W_b(Y)$ are distinct polynomials because unvisited suffix rows after row $|w|$ remain live factors: already for $N=3$ on $\{0,1\}$ with $A = Y_{0,0}Y_{1,\#}$, printed $W_b(Y) = A$ whereas $P_{\mathrm{clause}}(Y) = A(1 + Y_{2,0} + Y_{2,1} + Y_{2,\#})$, disagreeing on $112$ of $512$ Boolean assignments to $Y \in \{0,1\}^{3\times 3}$ and at the midpoint $\frac{1}{2}(c_0 + c_{00})$ ($1/2$ vs.\ $3/4$). (Levels~(1)--(2) suffice inside \texttt{Paper.lem\_circuit\_perm}'s Lemma~K.2 evaluation step only by abandoning the printed identity $\Phi = W_b$, as noted in Issue~57~\cite{issue} and Appendix~Q, p.~70.)
+
+How hard is the stronger reconstruction problem of passing from level~(2) (full canonical-ray agreement) to level~(3) (multivariate $W_b(Y)$)? In general, black-box completion from an $O(n^2)$-gate homogeneous polynomial agreeing with $W_b$ along every canonical ray extracts the generic matrix permanent:
+
+\begin{theorem}[Permanent extraction from canonical-ray word completion; Lean: \leanref{permRayPoly\_agrees\_on\_canonicalRay}, \leanref{off\_ray\_completion\_extracts\_permanent}]
+\label{thm:completion-perm}
+For every $n \ge 2$, let $m = n^2$ and $N = n^2 + 1$, indexing the first $m$ rows by matrix coordinates $(i,j) \in [n]\times[n]$. The homogeneous degree-$N$ polynomial
+\[
+  P_n(Z) \;=\; Z_{m,\#}^{(n-1)^2} \prod_{i=1}^n \left(\sum_{j=1}^n Z_{(i,j),1}\right) \prod_{j=1}^n \left(\sum_{i=1}^n Z_{(i,j),1}\right)
+\]
+is computed by an $O(n^2)$-gate unbounded-fan-in depth-$3$ circuit (or $O(\log n)$-depth balanced binary circuit) and satisfies $P_n(t c_w) = W_b(t c_w)$ identically in $t$ for every binary word $w$ of length $<N$, where $b(w) = P_n(c_w)$ (\leanref{permRayPoly\_agrees\_on\_canonicalRay}). Yet over every commutative semiring $\mathcal{R}$ and for every matrix $X \in \mathcal{R}^{n\times n}$, substituting $Z_{m,\#}=1$, earlier end markers $Z_{r,\#}=0$ ($r<m$), $0$-letter selectors $Z_{(i,j),0}=1$, and $1$-letter selectors $Z_{(i,j),1} = s X_{ij}$ into $W_b$ yields
+\[
+  [s^n]\, W_b\big(Z(s,X)\big) \;=\; \per(X).
+\]
+Consequently, given any division-free circuit computing $W_b$, substituting $Z(s,X)$ and evaluating each gate in $\mathcal{R}[s]/(s^{n+1})$ at $\le (n+1)^2$ ring operations per gate extracts $\per(X)$ directly as coefficient $n$ (rendering black-box canonical-ray completion $\mathrm{VNP}$-hard over every field of characteristic $\neq 2$~\cite{valiant79}; evaluation-only oracle access additionally uses a degree bound and polynomial interpolation over an extension field).
+\end{theorem}
+\begin{proof}
+Every word $w$ of length $<m$ sets $Z_{m,\#}=0$ on $c_w$, so both $P_n(t c_w)$ and $W_b(t c_w)$ vanish identically; on every word $w \in \{0,1\}^m$ of length $m$, both $P_n$ and the length-$m$ summand of $W_b$ are homogeneous of degree $N = m + 1$ and equal $b(w)$ at $t=1$, hence agree identically in $t$ on $t c_w$ (\leanref{permRayPoly\_agrees\_on\_canonicalRay}). Under the stated matrix specialization $Z(s,X)$, shorter words vanish because $Z_{r,\#}=0$ for $r<m$, while $[s^n]\,W_b(Z(s,X))$ sums $b(w)\prod_{(i,j)\in E_w} X_{ij}$ over all $n$-edge subsets $E_w \subseteq [n]\times[n]$, where $b(w)$ equals the product of all $n$ row degrees and all $n$ column degrees of $E_w$. Whenever $|E_w|=n$ and $b(w)\neq 0$, every row and column has degree at least $1$, hence exactly $1$, determining a unique permutation $\pi \in S_n$ (\leanref{matching\_of\_hits}) with $b(w)=1$ (\leanref{hitWeight\_permGraph}); every non-matching leaves at least one row or column isolated so $b(w)=0$ (\leanref{hitWeight\_nonmatching}).
+\end{proof}
+
+Why can a clause polynomial $P_{\mathrm{clause}}$ nevertheless be reconstructed into $W_b(Y)$ in polynomial time---showing what proving $\Phi = W_b(Y)$ off-ray actually requires (while leaving Section~I.1's printed evaluator fracture in Section~\ref{sec:decoder} unrescued)? Unlike $P_n(Z)$, row-validity constraints ensure \emph{row-affineness}: every nonzero monomial selects at most one variable per row ($f_{j,r}\in\{\text{absent},Y_{r,a},Y_{r,\#}\}$). Applying the length-$\ell$ window substitution ($Y_{\ell,\#}=1$, $Y_{\ell,a}=0$ on row $\ell$, all other $Y_{r,\#}=0$, and suffix rows $r>\ell$ zeroed; \texttt{ClaudeRefutation.lean:1629--1641}) supplies premise \texttt{hC} of \leanref{dag\_row\_affine\_length\_window\_repair\_exact} on any shared straight-line circuit $\mathcal{C}$ (\leanref{DAGCircuit}), where \leanref{dagTruncOps} charges $\ell+1$ ops per \texttt{add}, $(\ell+1)^2$ per \texttt{mul}, and $(\ell+1)^2\ge 1+2\ell$ headroom per input wire:
+
+\begin{proposition}[Division-free $N^3 L$ truncated-series window repair on shared DAG circuits; Lean: \leanref{dag\_row\_affine\_length\_window\_repair\_exact}, \leanref{dagWindowRepairOps\_le\_cubic}]
+\label{prop:window-repair}
+Given any shared straight-line arithmetic DAG circuit $\mathcal{C}$ (\leanref{DAGCircuit}) of $L$ topological wires over alphabet $A$ ($|A|=q$) and $N$ rows satisfying the row-affine window specialization \texttt{hC} for each target length $\ell \in \{0,\dots,N-1\}$, fix a baseline letter $b_0 \in A$ and execute four division-free steps in $\mathcal{R}[u]/(u^{\ell+1})$ (\leanref{TruncSeries}):
+\begin{enumerate}[label=(\roman*),leftmargin=2.1em,itemsep=2pt,topsep=2pt]
+  \item \emph{Terminal and suffix row restriction:} On terminal row $\ell$, substitute $Y_{\ell,\#}=1$ and zero all letter selectors $Y_{\ell,a}=0$ ($a\in A$) inside the restricted clause evaluation; set all other end markers $Y_{r,\#}=0$ ($r\neq\ell$) and zero every suffix row $r > \ell$.
+  \item \emph{Division-free prefix deformation:} On each prefix row $i < \ell$, form $S_i = \sum_{a\in A} Y_{i,a}$ and substitute $V_{i,a}(u) = ([a=b_0] + u(Y_{i,a} - [a=b_0])) \cdot \operatorname{geomInv}(S_i - 1, \ell)$, where $\operatorname{geomInv}(S_i - 1, \ell) = \sum_{k=0}^\ell (-u(S_i-1))^k$ is the exact division-free inverse of $S_i(u) = 1 + u(S_i - 1)$ modulo $u^{\ell+1}$ (\leanref{oneAddU\_truncMul\_geomInv}).
+  \item \emph{Memoized shared-DAG evaluation and denominator clearing:} Evaluate each shared gate of $\mathcal{C}$ once in $\mathcal{R}[u]/(u^{\ell+1})$ (\leanref{dagEvalTrunc\_eq\_toTruncSeries\_evalPoly}), multiply the output series by $\prod_{i<\ell} S_i(u)$, sum the $\ell+1$ coefficients ($u=1$), and multiply externally by $Y_{\ell,\#}$, recovering the exact length-$\ell$ canonical word sum $\sum_{w\in A^\ell} b_\ell(w) Y_{\ell,\#}\prod_{i<\ell} Y_{i,w_i}$ (\leanref{row\_affine\_length\_window\_specialization}, \leanref{dag\_row\_affine\_length\_window\_repair\_exact}).
+  \item \emph{Closed-form polynomial gate budget:} Under \leanref{dagTruncOps}, evaluating $\mathcal{C}$ at length $\ell$ costs $\le L(\ell+1)^2$ ring operations and summing over $\ell=0,\dots,N-1$ costs $\le \frac{1}{6}N(N+1)(2N+1)L \le N^3 L$ operations (\leanref{dagWindowRepairOps\_le\_cubic}), plus $\le 3N^3 + N^2 q$ total setup operations for all row sums, geometric inverses, and prefix products (\leanref{windowInputPrepOps\_le}). (In the special case where every proper subassignment of a canonical word code already has zero coefficient---as in upstream \texttt{CircuitPhi.lean}'s \texttt{eq\_code1}---retaining only prefix letters and row-$\ell$ terminal markers reconstructs $W_b(Y)$ directly in at most $NL + N - 1$ gates, whereas Proposition~\ref{prop:window-repair} handles general row-affine circuits with arbitrary lower-degree prefix terms.)
+\end{enumerate}
+\end{proposition}
+
+\noindent\begin{minipage}{\textwidth}
+\begin{lstlisting}[style=cleanblock]
+-- Excerpt from lean/PaperProofs/ClaudeRefutation.lean (0 sorry, Mathlib4)
+theorem dag_row_affine_length_window_repair_exact {N L : $\mathbb{N}$} {V J A R : Type*}
+    [Fintype J] [Fintype A] [DecidableEq A] [CommRing R]
+    (C : DAGCircuit V R L) (out : Fin L) (polyEnv : V $\to$ Polynomial R)
+    (b0 : A) (Y_letter : Fin N $\to$ A $\to$ R) (Y_end : Fin N $\to$ R)
+    ($\ell$ : $\mathbb{N}$) (h$\ell$ : $\ell$ < N)
+    (req : J $\to$ Fin N $\to$ Option (A $\oplus$ Unit)) (c : J $\to$ R)
+    (hC : C.evalPoly polyEnv out =
+      $\sum$ j : J, Polynomial.C (c j) * $\Pi$ r : Fin N, windowRowPolyFactor b0 Y_letter $\ell$ r (req j r)) :
+    let truncEnv : V $\to$ TruncSeries R $\ell$ := fun v => toTruncSeries $\ell$ (polyEnv v)
+    let prefixDenom : TruncSeries R $\ell$ :=
+      truncFinProd (fun i : Fin $\ell$ =>
+        let idx : Fin N := $\langle$i.val, Nat.lt_trans i.isLt h$\ell$$\rangle$
+        oneAddU (($\sum$ a : A, Y_letter idx a) - 1) $\ell$)
+    Y_end $\langle$$\ell$, h$\ell$$\rangle$ *
+        ($\sum$ k : Fin ($\ell$ + 1), truncMul (C.evalTrunc $\ell$ truncEnv out) prefixDenom k) =
+      $\sum$ w : Fin $\ell$ $\to$ A,
+        clauseCanonicalWordCoeff req c $\ell$ w * Y_end $\langle$$\ell$, h$\ell$$\rangle$ *
+          $\Pi$ i : Fin $\ell$, Y_letter $\langle$i.val, Nat.lt_trans i.isLt h$\ell$$\rangle$ (w i)
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Claude's Flat Branch: Two-Hub Walsh Contractions, \texorpdfstring{$b$}{b}-Hub Scaling, and Conditional Sharpening}
+
+To complete Case Study~I before turning to OpenAI's $N^{9/4}$ release, in Claude's flat branch (equation~(2.1) and Appendix~E of~\cite{claude}), $k = 2d+1$ vertices of the complete graph $K_k$ ($k$ an odd prime) carry tensors over bond alphabet $B = (\Z/2\Z)^\ell$ ($q = 2^\ell$, local dimension $Q = q^d = 2^{\ell d}$):
+
+\begin{proposition}[Full-local-rank cycle contraction, joint two-hub $O(Q^2\log(2Q))$ Walsh contraction, $b$-hub scaling, and conditional sharpening; Lean: \leanref{two\_hub\_joint\_walsh\_contraction}, \leanref{b\_hub\_cycle\_arc\_domain\_card}, \leanref{two\_hub\_log\_size\_at\_width\_threshold}]
+\label{prop:app-flat}
+In equation~(2.1) of~\cite{claude} on $K_k$ ($k=2d+1$ odd prime, $\ell \ge 1$, $B=(\Z/2\Z)^\ell$, $q=2^\ell$, $Q=q^d$), orient the $d$ step-$j$ Hamiltonian cycles ($1\le j\le d$) over a field $\F$ with $\operatorname{char}(\F)\neq 2$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=2pt]
+  \item \emph{Full-local-rank cycle-difference collapse:} If every vertex table has difference form $h_v(y_v \oplus x_v)$ on $x_v,y_v\in B^d$, Walsh--Fourier inversion collapses the $K_k$ contraction to $Z = \sum_{s\in B^d}\prod_v \widehat{h}_v(s)$ in $O(kQ(1+\log Q))$ FWHT operations (\leanref{cycle\_diff\_walsh\_contraction}), even though $h_v(b)=\mathbf{1}[b=0]$ attains maximum local rank $Q$ at every vertex (\leanref{identity\_diff\_matrix\_eq\_one}).
+  \item \emph{Opening two arbitrary $Q\times Q$ hub tables vs.\ $b$-hub cycle-arc growth:} Removing $b$ unrestricted hubs splits each of the $d$ cycles into $b$ directed path arcs of joint frequency cardinality $(Q_{\mathrm{arc}}^d)^b$ (\leanref{b\_hub\_cycle\_arc\_domain\_card}; $|(B^d)^b| = q^{db} = Q^b$). For $b=2$ arbitrary $Q\times Q$ tables $F_u, F_w$ ($u\neq w$) with difference tables elsewhere, $Z = Q^{-2}\sum_{s^+,s^-\in B^d} H(s^+, s^-)\,\widehat{F}_u(s^-, s^+)\,\widehat{F}_w(s^+, s^-)$ evaluates via FWHT in $O(Q^2\log(2Q))$ operations (\leanref{two\_hub\_joint\_walsh\_contraction}; $-s = s$ on $B^d$), whereas $b = \lfloor\sqrt{k}\rfloor$ hubs scale as $Q^{\lfloor\sqrt{k}\rfloor}$ (consistent with OpenAI's separate direct permanent reduction~\cite{openai} bypassing the two-hub $K_k$ bottleneck for $\log_2 L_m \ge \Omega((\log m)^2/(\log\log m)^2)$).
+  \item \emph{Conditional two-hub permanent bound under Euclidean selector prices:} Substituting OpenAI's Gaussian mean-width price bound $W(P) \le \sqrt{\pi\ln(2k)}$~\cite{prices} on Claude's Appendix~E.6 facet-center end-sites~\cite{claude} conditionally into Claude's two-hub spoke inequality ($\eta = 2/(9\sqrt{k})$, \leanref{two\_hub\_spoke\_saving}, \leanref{two\_hub\_log\_size\_comparison}) yields $\log_2 L \ge \ell k^{3/2}/12$ at $\ell = \lceil 81\sqrt{\pi\ln(2k)}\rceil$ (\leanref{two\_hub\_log\_size\_at\_width\_threshold}), sharpening Claude's two-hub permanent circuit lower bound via Lemma~E.3 ($k = \Theta(\log m/\sqrt{\log\log m})$) from $\Omega((\log m)^{4/3})$ to $\log_2 L_m \ge \Omega((\log m)^{3/2}/(\log\log m)^{1/4})$ ($\operatorname{char}(\F)\neq 2$).
+\end{enumerate}
+\end{proposition}
+
+% ============================================================================
+\section{Case Study~II: OpenAI's \texorpdfstring{$N^{9/4}$}{N\textasciicircum 9/4} Matrix-Exponent Release --- Scalar-Gate Cost Fracture, Unformalized Finite-\texorpdfstring{$n$}{n} Bounds, and Finite-Field Obstructions}
+\label{sec:openai}
+
+In plain terms, how did OpenAI's November~24, 2026 matrix-exponent release~\cite{squareexponent,openaimath} fall prey to the exact same map-versus-territory fracture as Claude's $\mathrm{VP}\neq\mathrm{VNP}$ release? In print, the paper proclaims an exact finite-size lower bound over \emph{every} field---including finite fields---stating that multiplying two $n\times n$ matrices requires at least $\lceil n^{9/4}/2\rceil$ \emph{nonscalar} multiplication or division gates even when all additions and all multiplications or divisions by field constants ($c\cdot x$ and $x/c$) are completely free. Because over any finite field $\F_q$ a nonzero formal polynomial such as $X_{0,0}^q - X_{0,0}$ vanishes at \emph{every} matrix in $\F_q^{s\times s}$---leaving zero valid ground-field evaluation points, collapsing ground-field Zariski closure to discrete equality, and blocking extension-to-ground tensor-rank descent---OpenAI's printed Section~1.1 and Lemma~2.4 (pp.~2, 8--9) pass to the infinite algebraic closure $\overline{F}$. Yet when the repository formalized the circuit-to-rank step, rather than proving printed Lemma~2.4's nonscalar bound, the Lean code replaced the gate counter itself---charging free scalar multiplications $c\cdot x$ and scalar divisions $x/c$ as full nonlinear steps (\texttt{productQuotientCount}), or dropping divisions and finite-$n$ bounds altogether (\texttt{ComparatorChallenges/MatrixExponent.lean})---leaving the headline finite-$n$ $\lceil n^{9/4}/2\rceil$ theorem unformalized (\texttt{lean/docs/379.md:69}).
+
+To be scrupulously fair to upstream's scope notes: the repository history notes of \texttt{openai/math}~\cite{openaimath} describe its PDFs as \emph{``raw research data''} ($\approx 42\%$ formalized repository-wide), and \texttt{SpectralBooks/\allowbreak ExactExponent.lean} \emph{does} compile an asymptotic exponent theorem (\texttt{formalOmega F 1 1 1 = 9 / 4}) for division-free total-cost \texttt{MvPolynomial} circuits---because asymptotic $\omega_F = \inf\{\tau : C(n)\le O(n^\tau)\}$ absorbs generic-point bilinearization over the rational function field $\mathrm{Rat}(F)$ (\texttt{MatrixExponent/\allowbreak Bilinearize.lean} and \texttt{RankCriterion.lean}) without needing nonscalar gate filtering. The specification failure lies in the gap between that asymptotic division-free total-cost theorem and the finite-$n$, nonscalar, division-inclusive claims printed in the Abstract, Section~1, Corollary~1.2, and Lemma~2.4.
+
+\subsection{Why Ground-Field Evaluation and Rank Descent Fail Over Finite Fields (\texorpdfstring{$\overline{F}$}{F-bar} vs.\ \texorpdfstring{$F$}{F})}
+
+In~\cite{squareexponent}, Section~1 (p.~1) explicitly includes finite fields in its formal rational division-circuit convention, while Lemma~2.4 (p.~8) and Corollary~1.2's proof (p.~9) pass to the algebraic closure $\overline{F}$:
+\begin{quote}\small
+\textbullet\ \emph{\textquotedblleft [A circuit may] divide by a nonzero rational function. Each output must agree with the corresponding entry of the product as an identity of rational functions. This convention applies also over finite fields.\textquotedblright} (Section~1, p.~1)\\[2pt]
+\textbullet\ \emph{\textquotedblleft \textbf{Lemma~2.4.} If a formal circuit for multiplying two $s$-by-$s$ matrices over $F$ uses $q$ nonscalar multiplication or division gates, then $\rank_{\overline{F}}(T_s) \le 2q$. Here $q$ counts a multiplication when both inputs are nonconstant and a division when its divisor is nonconstant.\ \dots\ \emph{Proof.} \textbf{Over the infinite field $\overline{F}$}, choose matrices $A,B$ at which all intermediate rational functions are regular and every divisor is nonzero.\textquotedblright} (Section~2.3, p.~8)\\[2pt]
+\textbullet\ \emph{\textquotedblleft At $K = \overline{F}$ and $j = 1$, Lemma~2.4 now gives the claimed lower bound of $\lceil n^{9/4}/2\rceil$ on the number of nonlinear gates.\textquotedblright} (Proof of Corollary~1.2, p.~9)
+\end{quote}
+In \texttt{SpectralBooks/\allowbreak QuotientCircuit.lean} and \texttt{CircuitRank\allowbreak Specialization.lean}~\cite{openaimath}, upstream instead proves \texttt{algebraicClosure\_\allowbreak rank\_\allowbreak le\_\allowbreak twice\_\allowbreak productQuotientCount}, bounding $\rank_{\overline{F}}(T_s) \le 2\cdot\texttt{productQuotientCount}(P)$. Because Corollary~1.2's printed proof applies Theorem~1.1 directly at $K = \overline{F}$ rather than descending rank to $F$, the decisive prose--Lean fracture on Corollary~1.2 is that replacing printed nonscalar cost $q$ by all-gate \texttt{productQuotientCount} leaves Lemma~2.4's nonscalar bound and finite-$n$ $\lceil n^{9/4}/2\rceil$ unformalized (\texttt{lean/docs/379.md:69}), while Theorem~\ref{thm:lemma24-collapse} formalizes in Lean~4 both why finite fields admit no ground-field regular point (forcing Lemma~2.4 onto $\overline{F}$) and why Lemma~2.4's $\overline{F}$-rank bound is strictly weaker than a ground-field bound $\rank_F(T) \le 2q$:
+
+\begin{theorem}[Finite-field regular-point impossibility and strict tensor-rank drop under algebraic extension; Lean: \leanref{lemma24\_no\_regular\_point\_over\_finiteField}, \leanref{extension\_rank\_bound\_does\_not\_transfer\_to\_groundField}]
+\label{thm:lemma24-collapse}
+Let $F$ be any finite field ($|F| = q_{\mathrm{card}} < \infty$) and let $\mathcal{V}_s = ([s]\times[s])\sqcup([s]\times[s])$ index the $2s^2$ formal matrix entries $(X,Y)$ for $s \ge 1$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]
+  \item \textbf{Valid nonzero formal divisors with zero ground-field regular points:} For $v_0 = \mathrm{inl}(0,0) \in \mathcal{V}_s$, the formal polynomial $D(X,Y) = X_{0,0}^{|F|} - X_{0,0} \in F[X,Y]$ is nonzero ($D \neq 0$, hence invertible in $\mathrm{Frac}(F[X,Y])$; \leanref{finiteField\_pow\_card\_sub\_self\_ne\_zero}) yet evaluates to $0$ at \emph{every} matrix pair $(A,B) \in F^{s\times s}\times F^{s\times s}$ (\leanref{finiteField\_pow\_card\_sub\_self\_eval\_zero}, \leanref{lemma24\_no\_regular\_point\_over\_finiteField}). Consequently, for every $(i,j)\in[s]^2$, the cleared formal quotient $P_{i,j}/D$ with $P_{i,j} = D \cdot \sum_{k=1}^s X_{i,k}Y_{k,j}$ satisfies $D \neq 0$ and the exact formal identity $P_{i,j} = D\cdot (XY)_{i,j}$ in $F[X,Y]$ while admitting zero regular ground-field evaluation points (\leanref{lemma24\_valid\_rational\_identity\_no\_ground\_eval}).
+  \item \textbf{Non-transfer of extension-field tensor-rank bounds ($\overline{F} \not\Rightarrow F$):} Consider the $2\times 2\times 2$ bilinear tensor multiplying elements of $\F_4 \cong \F_2[\omega]/(\omega^2+\omega+1)$, defined over any commutative ring $\mathcal{R}$ by $B_{\mathcal{R}}((x_0,x_1),(y_0,y_1)) = (x_0 y_0 + x_1 y_1,\; x_0 y_1 + x_1 y_0 + x_1 y_1)$. Over the quadratic field extension $\F_4/\F_2$ (a subextension of $\overline{\F}_2$), $B_{\F_4}$ has exact minimal bilinear rank $2 = 2\cdot 1$ (\leanref{f4MulTensor\_rank2\_over\_f4}, \leanref{f4MulTensor\_no\_rank1\_over\_f4}), whereas over the ground field $\F_2$, $B_{\F_2}$ admits no rank-$\le 2$ decomposition and has exact minimal bilinear rank $3 > 2$ (\leanref{f4MulTensor\_no\_rank2\_over\_f2}, \leanref{f4MulTensor\_rank3\_over\_f2}, \leanref{extension\_rank\_bound\_does\_not\_transfer\_to\_groundField}). Thus $\rank_{\overline{F}}(T) \le 2q$ does not logically imply $\rank_F(T) \le 2q$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In~(a), $|F| \ge 2$ for every finite field, so the monomial $X_{0,0}^{|F|}$ has coefficient $1 \neq 0$ in $D$ whereas $X_{0,0}$ has degree $1 < |F|$, giving $D \neq 0$; for every $a : \mathcal{V}_s \to F$, $a(v_0)^{|F|} = a(v_0)$ in $F$, so $D(a)=0$. In~(b), inside the 4-element field $\F_4 = \F_2[\omega]/(\omega^2+\omega+1)$ with $\bar{\omega} = \omega + 1 = \omega^2$ and $\omega + \bar{\omega} = 1$, the two bilinear products $q_1 = (x_0 + \omega x_1)(y_0 + \omega y_1)$ and $q_2 = (x_0 + \bar{\omega} x_1)(y_0 + \bar{\omega} y_1)$ satisfy $\bar{\omega}q_1 + \omega q_2 = x_0 y_0 + x_1 y_1$ and $q_1 + q_2 = x_0 y_1 + x_1 y_0 + x_1 y_1$, while $B_{\F_4}((1,0),y)=y$ has image dimension~$2$ and rules out rank~$1$ (\leanref{f4MulTensor\_no\_rank1\_over\_f4}), establishing $\rank_{\F_4}(B_{\F_4}) = 2$. Over $\F_2$, in any putative rank-$2$ decomposition $\sum_{t=0}^1 (u_t\cdot x)(v_t\cdot y)w_t$, choosing nonzero $x \in \ker(u_0) \subset \F_2^2$ leaves $y \mapsto B_{\F_2}(x,y) = (u_0\cdot x)(v_0\cdot y)w_0 + (u_1\cdot x)(v_1\cdot y)w_1$ of image dimension at most~$1$, contradicting injectivity of nonzero $\F_4$-multiplication $y \mapsto x\cdot y$ on $\F_2^2$ (\leanref{f4MulTensor\_no\_rank2\_over\_f2}), while Karatsuba's three products $x_0 y_0$, $x_1 y_1$, and $(x_0+x_1)(y_0+y_1)$ give $\rank_{\F_2}(B_{\F_2}) = 3$.
+\end{proof}
+
+\noindent\begin{minipage}{\textwidth}
+\begin{lstlisting}[style=cleanblock]
+-- Excerpt from lean/PaperProofs/OpenAIRefutation.lean (0 sorry, Mathlib4)
+theorem lemma24_no_regular_point_over_finiteField (F : Type*) [Field F] [Fintype F]
+    {s : $\mathbb{N}$} (hs : 0 < s) :
+    $\exists$ D : MvPolynomial (MatrixPairVar s) F,
+      D $\ne$ 0 $\wedge$ $\neg$ $\exists$ a : MatrixPairVar s $\to$ F, MvPolynomial.eval a D $\ne$ 0
+
+theorem extension_rank_bound_does_not_transfer_to_groundField :
+    IsField F4 $\wedge$
+    HasBilinearRankLE F4 2 (f4MulBilin F4) $\wedge$
+    $\neg$ HasBilinearRankLE (ZMod 2) 2 (f4MulBilin (ZMod 2))
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Scalar-Gate Inflation, Unformalized Corollary~1.2, and Finite-Field Zariski Degeneracy}
+
+Beyond the regular-point obstruction in Lemma~2.4, Table~\ref{tab:openai-spec} documents three coupled divergences across OpenAI's printed manuscript~\cite{squareexponent}, public comparator specification (\texttt{Comparator\allowbreak Challenges/\allowbreak MatrixExponent.lean}), and internal proof modules~\cite{openaimath} (with upstream's audit note \texttt{lean/docs/379.md} explicitly recording at line~69: \emph{``The paper's lower bound of $\lceil n^{9/4}/2\rceil$ on the number of nonscalar multiplication or division gates at each side length $n\ge 2$ remains unformalized''}):
+
+\begin{table}[htbp]
+\centering
+\caption{Side-by-side specification check of OpenAI's printed $9/4$ manuscript~\cite{squareexponent}, public challenge file \texttt{ComparatorChallenges/MatrixExponent.lean}, and internal \texttt{OAI/LinearAlgebra} modules~\cite{openaimath}.}
+\label{tab:openai-spec}
+\scriptsize
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+Specification Axis & Printed Manuscript~\cite{squareexponent} & \texttt{Comparator\allowbreak Challenges} Spec & Internal \texttt{OAI} Lean Modules \\
+\midrule
+Allowed circuit gates \& cost metric & Rational $+,-,\times,\div$; counts \emph{only} nonscalar $\times,\div$ ($c\cdot x$, $x/c$, $+,-$ cost $0$). & Division-free (\texttt{const, input, add, sub, mul}); every $+,-,\times$ costs $1$. & \texttt{DivisionModel.\allowbreak product\allowbreak Quotient\allowbreak Count} charges $+1$ on \emph{every} \texttt{mul}/\texttt{quot} (incl.\ $c\cdot x$). \\
+\addlinespace[2pt]
+Finite-$n$ gate bound (Abstract \& Cor.~1.2) & Every formal circuit over any field $F$ uses $\ge \lceil n^{9/4}/2\rceil$ nonscalar gates ($n\ge 2$). & \emph{Absent} (states only asymptotic \texttt{square\_\allowbreak exponent} $\omega_F = 9/4$). & \emph{Unformalized} (\texttt{lean/docs/\allowbreak 379.md:69}); \texttt{CircuitRank\allowbreak Specialization} proves $\overline{F}$-rank $\le 2\cdot\text{all mul/quot}$. \\
+\addlinespace[2pt]
+Geometric border rank (\S 1.1 \& Cor.~1.2) & Zariski closure over $\overline{F}$ of bounded-product tensors, stated for every field $F$. & \emph{Absent} from \texttt{Matrix\allowbreak Exponent.lean}. & \texttt{BorderRank.lean:\allowbreak 25--36} formalizes $\overline{F}$-closure (ground-field $\F_q$ closure is discrete). \\
+\addlinespace[2pt]
+Dual rectangular exponent $\alpha_F$ (Cor.~1.3) & Printed Corollary~1.3 proves only $1/2 \le \alpha_F \le 2/3$. & \texttt{dual\_\allowbreak exponent} asserts exact equality \texttt{formalAlpha F = 1 / 2}. & \texttt{Exact\allowbreak Exponent.lean:15} proves $\alpha_F = 1/2$ from unprinted \texttt{Rectangle/*} modules. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{proposition}[Unbounded scalar-gate cost inflation and finite-field Zariski border-rank collapse; Lean: \leanref{unbounded\_gap\_printedNonscalar\_vs\_leanProductQuotientCount}, \leanref{finiteField\_groundField\_borderRank\_collapses\_to\_rank}]
+\label{prop:openai-cost-zariski}
+In \texttt{OpenAIRefutation.lean}, modeling printed Lemma~2.4's syntactic nonscalar counter (\leanref{printedNonscalarCount}, charging \texttt{mul} only when both wires are nonconstant and \texttt{quot} only when the divisor wire is nonconstant) alongside \texttt{DivisionModel.lean}'s \leanref{leanProductQuotientCount} (charging $+1$ for every \texttt{mul} and \texttt{quot}) and ground-field Zariski closure $\overline{S}^{\mathrm{Zar}_F} = \{x \in F^I : \forall p \in F[X],\; (\forall y\in S,\, p(y)=0) \implies p(x)=0\}$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=2pt]
+  \item \emph{Unbounded $0$-vs.-$m$ cost-model divergence on both scalar multiplications and scalar divisions:} Over every field $F$, any variable $v \in I$, and every $m \in \mathbb{N}$, both the $m$-step scalar-multiplication chain ($1\cdot X_v$) and the $m$-step scalar-division chain ($X_v / 1$) evaluate to the exact formal polynomial $X_v$ with $\mathsf{printed\allowbreak Nonscalar\allowbreak Count} = 0$ (\leanref{scalarMulChain\_printedNonscalarCost\_zero}) while incurring $\mathsf{lean\allowbreak Product\allowbreak Quotient\allowbreak Count} = m$ (\leanref{scalarMulChain\_leanProduct\allowbreak QuotientCount\_eq}, \leanref{unbounded\_gap\_printed\allowbreak Nonscalar\_vs\_leanProduct\allowbreak QuotientCount}, \leanref{unbounded\_gap\_scalarDiv\_printed\allowbreak Nonscalar\_vs\_leanProduct\allowbreak QuotientCount}).
+  \item \emph{Collapse of ground-field Zariski border rank over finite fields:} Over every finite field $F$ and finite index set $I$, every subset $S \subseteq F^I$ is already Zariski-closed over $F$ ($\overline{S}^{\mathrm{Zar}_F} = S$, \leanref{finiteField\_every\_subset\_zariskiClosed\_over\_groundField}). Consequently, for any rank-$\le r$ predicate $\mathsf{RankAtMost}_r$ on $F^I$, restricting geometric border rank to $F^I$ satisfies $\mathsf{GroundField\allowbreak BorderRank\allowbreak AtMost}(\mathsf{RankAtMost}_r, T) \iff \mathsf{RankAtMost}_r(T)$ for every tensor $T \in F^I$ (\leanref{finiteField\_groundField\_borderRank\_collapses\_to\_rank}), explaining why geometric border rank over finite fields requires passing to $\overline{F}$ (\texttt{BorderRank.lean:25--36}) or $F[\varepsilon]$ Laurent degeneration.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Part~(a) follows by induction on $m$: wire~$0$ holds $\mathsf{const}(1)$, so every step $\mathsf{mul}(0, k+1)$ or $\mathsf{quot}(k+1, 0)$ has a literal constant multiplier or divisor (contributing $0$ to $\mathsf{printedNonscalarCount}$ and $+1$ to $\mathsf{leanProductQuotientCount}$) while preserving polynomial value $1\cdot X_v = X_v \cdot 1^{-1} = X_v$. For~(b), $S \subseteq \overline{S}^{\mathrm{Zar}_F}$ is immediate; conversely, if $x \in F^I \setminus S$, the Lagrange point-indicator polynomial $\delta_x(X) = \prod_{i\in I}(1 - (X_i - x_i)^{|F|-1}) \in F[X]$ evaluates to $\prod_{i\in I}(1 - 0) = 1 \neq 0$ at $x$ and vanishes at every $y \neq x$ (hence at every $y \in S$ since $(y_{i_0} - x_{i_0})^{|F|-1} = 1$ at any coordinate $y_{i_0}\neq x_{i_0}$), ruling out $x \in \overline{S}^{\mathrm{Zar}_F}$.
+\end{proof}
+
+\subsection{The Macro Map-vs.-Territory Error: Syntactic \texttt{MvPolynomial} Circuits vs.\ Matrix Computation}
+
+Even where OpenAI's \texttt{Comparator\allowbreak Challenges/\allowbreak MatrixExponent.lean} compiles cleanly, its correctness predicate (\texttt{FormalCorrect}) demands \emph{syntactic polynomial equality} in \texttt{MvPolynomial} over $2s^2$ independent formal indeterminates. Over any finite field, functional truth across every concrete matrix pair $(A,B)\in F^{s\times s}\times F^{s\times s}$ is strictly weaker than syntactic polynomial identity:
+
+\begin{proposition}[Pointwise exact matrix multiplication without \texttt{FormalCorrect} over finite fields; Lean: \leanref{pointwise\_matrixMul\_without\_formalCorrect\_over\_finiteField}]
+\label{prop:formal-vs-pointwise}
+Over every finite field $F$ and every matrix order $s \ge 1$, the polynomial family $P'_{i,j}(X,Y) = \sum_{k=1}^s X_{i,k}Y_{k,j} + \mathbf{1}_{(i,j)=(0,0)}(X_{0,0}^{|F|} - X_{0,0})$ evaluates identically to the exact matrix product $\sum_{k=1}^s A_{i,k} B_{k,j}$ for \emph{every} matrix pair $(A,B) \in F^{s\times s}\times F^{s\times s}$, yet violates \texttt{FormalCorrect} ($P'_{0,0} \neq \sum_{k=1}^s X_{0,k}Y_{k,0}$ in $F[X,Y]$).
+\end{proposition}
+
+Proposition~\ref{prop:formal-vs-pointwise} exposes the macro map-versus-territory confusion surrounding $\omega_F = 9/4$: proving that a blind single-shot \texttt{MvPolynomial} syntax tree over $2N^2$ indeterminates requires $\Omega(N^{9/4})$ formal multiplications says nothing against algorithms that exploit projective hyperplane incidence ($O(N^2\log N)$, allowing pure-Rust \texttt{SM~7.0+} GPU PTX to outrun GPU \texttt{cuBLAS} \texttt{FP64} by $341.7\times$ in $54.3$~ms on Cloud \texttt{L4} [$793.8\times$ in $81.7$~ms on RTX~3060~Ti], \texttt{cuBLAS} \texttt{FP32} by $14.1\times$--$17.4\times$, and Tensor-Core \texttt{INT8} by $1.37\times$, while 22-thread pure-Rust CPU [$0.836$~s] outruns all 11 physical Sapphire Rapids AVX-512 \texttt{DGEMM} cores combined [$9.46$~s] by $11.30\times$ and 1-thread C11 [$3.75$~s] beats 1-thread \texttt{DGEMM} by $28.7\times$ and 1-thread hardware \texttt{AMX-INT8} by $1.30\times$ at $N=15{,}625$), amortize generic dense bases across continued low-rank updates ($< \frac{1}{2}N^{9/4}$ setup-inclusively over $Q \ge 9N^{3/4}$ updates up to the $O(N^{1/4})$ quarter-power rank ceiling for every integer $N \ge 1$), or fold shared signed-ternary finite-word bit-planes with zero general multiplications (outrunning 1-thread AVX-512 \texttt{DGEMM} by $6.55\times$ via 22-thread zero-mul Rust \texttt{CSD-Horner-T5} [$3.03$ vs.\ $19.84$~ms], synthesizing to $0$ DSPs in SystemVerilog, and patching off-the-shelf open-weight LLMs with lossless-weight codebooks, single-rounded affine layers, and \texttt{i576} $\Z\cdot 2^{-266}$ dyadic residual-stream accumulators in Companion Paper~2~\cite{companion_matrix}).
+
+% ============================================================================
+\section{Algebraic Forcing Boundaries Bridging Indeterminate Circuits to Concrete Matrix Engines}
+\label{sec:boundaries}
+
+Following directly from Proposition~\ref{prop:formal-vs-pointwise}, our third formal module (\texttt{Permanent\allowbreak Boundaries.lean}, 46 public theorems) maps the exact algebraic cliffs separating formal indeterminate lower bounds ($\mathrm{VP}\neq\mathrm{VNP}$, $\omega_F = 9/4$) from the constructive matrix engines of Companion Paper~2~\cite{companion_matrix}.
+
+\subsection{Infinite Cartesian-Grid Formal Rational Forcing: Where Indeterminate Lower Bounds Stop}
+
+\begin{proposition}[Infinite Cartesian-grid formal rational forcing; Lean: \leanref{finite\_branch\_rational\_cartesian\_grid\_forces\_permanent}]
+\label{prop:app-grid}
+Over any integral domain $\mathcal{D}$ (in particular $\Z$ or $\Q$), let $S_1,\dots,S_{n^2} \subseteq \mathcal{D}$ be infinite subsets and let $(p_1,q_1),\dots,(p_B,q_B)$ be finitely many polynomial pairs in $\mathcal{D}[X]$ computed by $\mathrm{poly}(n)$-gate circuits such that on every matrix $X \in \prod_{r=1}^{n^2} S_r$ at least one branch $b \in \{1,\dots,B\}$ satisfies $q_b(X)\neq 0$ and $p_b(X) = q_b(X)\per X$. Then at least one branch satisfies $q_b \neq 0$ and $p_b = q_b \cdot \per X$ identically as formal multivariate polynomials in $\mathcal{D}[X]$ (\leanref{finite\_branch\_rational\_cartesian\_grid\_forces\_permanent}; and likewise for any polynomial-degree target $Q \in \mathcal{D}[X]$ with $\deg Q = \mathrm{poly}(n)$ via \leanref{finite\_branch\_rational\_cartesian\_grid\_forces\_poly}), yielding over any infinite field a single $\mathrm{poly}(n)$-gate division-free formal circuit via Strassen division elimination~\cite{strassen73}.
+\end{proposition}
+\begin{proof}
+Retain only branches $b$ with $q_b \neq 0$ (every branch used at any grid point $X \in \prod_r S_r$ has $q_b(X)\neq 0$, hence $q_b \neq 0$). The product $\Psi(X) = \prod_b (p_b(X) - q_b(X)\per X)$ vanishes across the infinite Cartesian product $\prod_r S_r$, hence $\Psi = 0$ identically by induction on the number of variables (\leanref{mvPoly\_eq\_zero\_of\_eval\_zero\_on\_infinite\_grid}). Because $\mathcal{D}[X]$ is an integral domain, some retained branch satisfies $p_b = q_b \cdot \per X$ identically (\leanref{finite\_branch\_rational\_cartesian\_grid\_forces\_permanent}). Over an infinite field, expanding $a + z(X-a)$ modulo $z^{n+1}$ at a regular point $q_b(a)\neq 0$ eliminates divisions in $\mathrm{poly}(n)$ gates~\cite{strassen73}.
+\end{proof}
+
+Proposition~\ref{prop:app-grid} draws the exact dividing line between formal indeterminate lower bounds ($\mathrm{VP}\neq\mathrm{VNP}$~\cite{claude,openai} and $\omega_F = 9/4$~\cite{tensorvalue,squareexponent}) and our companion paper~\cite{companion_matrix}: any finite-branch family where one active branch computes all $N^2$ entries of $(A,B)\mapsto AB$ across a full $2N^2$-dimensional infinite Cartesian grid forces a single formal bilinear circuit subject to $\Omega(N^{9/4})$, whereas structured $\F_5^d$ incidence and port-connector operators, dynamic generic-base update streams, and finite-word shared signed-ternary bit-plane engines (\texttt{T4}/\texttt{T5}, synthesized 0-DSP RTL, and multi-core/GPU drop-in execution) operate legitimately outside that indeterminate grid hypothesis (formalized across 118 Lean~4 theorems and benchmarked end to end in~\cite{companion_matrix}).
+
+\subsection{One Mask Away From Hardness: The \texorpdfstring{$\le 25n^2$}{<= 25n\textasciicircum 2} Parabola Sidon Cliff and Degree-3 Port Permanents}
+
+\begin{proposition}[Parabola Sidon $\le 25n^2$ diagonal mask, $(\Z/5\Z)^d$ Laurent-border reduction, and universal degree-3 port permanent; Lean: \leanref{parabola\_sidon\_masked\_permanent\_order\_bound}, \leanref{char5\_translation\_permanent\_frobenius}, \leanref{five\_group\_masked\_permanent\_reduction}, \leanref{degree3\_port\_connector\_permanent\_exact}]
+\label{prop:app-mask}
+For every $n\ge 1$, let $r = \lfloor\log_5 n\rfloor + 1$ ($H = (\Z/5\Z)^r$, $n \le |H| \le 5n$):
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=2pt]
+  \item \emph{Sharp $M_{\mathrm{par}} \le 25n^2$ parabola Sidon group-convolution cliff:} Embedding $a_1,\dots,a_n \in \F_{5^r}$ along the quadratic Sidon curve $s_i = (a_i, a_i^2) \in (\F_{5^r})^2$ (where $a - b = c - d$ and $a^2 - b^2 = c^2 - d^2$ force $(a,b)=(c,d)$ for $a\neq b$ whenever $2\neq 0$, \leanref{parabola\_sidon\_offdiag\_injective}) gives an abelian $5$-group of order $M_{\mathrm{par}} = |H|^2 \le 25n^2$. Without a spatial mask, $\per C(h) = (\sum_g h_g)^{M_{\mathrm{par}}}$ collapses in characteristic~$5$ to a single power sum by Frobenius (\leanref{parabola\_sidon\_unmasked\_char5\_frobenius}); adding one fixed $0$-$1$ diagonal guard $D_{\mathrm{par}}$ (zero on $\{s_1,\dots,s_n\}$, $1$ elsewhere) with $h(0)=1$ and $h(s_i - s_j) = u X_{ij}\sum_{l=0}^{n-1}(-u X_{ii})^l$ ($i\neq j$) recovers $[u^n]\big[(\prod_{i=1}^n(1+u X_{ii}))[t^{M_{\mathrm{par}}-n}]\per(C(h)+t D_{\mathrm{par}})\big] = \per X$ division-freely over every commutative ring (\leanref{parabola\_sidon\_masked\_permanent\_exact}, \leanref{parabola\_sidon\_masked\_permanent\_order\_bound}; $\mathrm{VNP}$-complete for $\operatorname{char}\neq 2$~\cite{valiant79}).
+  \item \emph{Single-parameter $(\Z/5\Z)^d$ mask and size-$(s+2)$ Laurent-border reduction:} On $G = H\times H\times(\Z/5\Z)$ of order $M = 5|H|^2 \le 125 n^2$ with marked sites $p_i=(a_i,0,1), r_i=(0,a_i,0)$ and guard $D_n$, unmasked $\per C(h) = (\sum_{g\in G} h_g)^M$ again collapses in characteristic~$5$ (\leanref{char5\_translation\_permanent\_frobenius}), whereas $[t^{M-2n}]\per(C(h(X))+t D_n) = \per X$ over every commutative semiring (\leanref{five\_group\_masked\_permanent\_reduction}), and $\varepsilon^{M-2n}\per(\varepsilon^{-1}D_n + C(h(X))) \in \per X + \varepsilon\F[\varepsilon]$ converts any size-$s$ circuit for $\per(C(h(X))+t D_n)$ into a size-$(s+2)$ Laurent-border circuit for $\per X$ (\leanref{routed\_laurent\_border}, \leanref{circuit\_specialize\_and\_scale}).
+  \item \emph{Universal degree-3 ($\le 3$ nonzeros/row-col) port-connector permanent embedding:} On the bipartite port-connector family $\mathcal{P}(X)$ of order $N_{\mathrm{port}} = 2n^2 - n$ having at most $3$ nonzeros in every row and column (\leanref{portConnectorMatrix\_order\_and\_degree\_le\_three}), bidiagonal connector elimination yields $\per(\mathcal{P}(X)) = \per(X)$ and $[t^{2n^2-n}]\per(B + t\,\mathcal{P}(X)) = \per(X)$ over every commutative semiring (\leanref{degree3\_port\_connector\_permanent\_exact}).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Translation conjugation on any finite $5$-group partitions permutations into $5^k$-orbits ($k\ge 1$, vanishing mod~$5$ via \leanref{invariant\_sum\_pgroup}) plus fixed group translations contributing $\sum_a h_a^M = (\sum_a h_a)^M$ by Frobenius~\cite{brualdi}. In~(a), off-diagonal difference uniqueness on $\{(e(i),e(i)^2)\}\subset\F^2$ (\leanref{parabola\_sidon\_offdiag\_injective}) isolates the marked principal block and recovers $\per X$ after multiplying $\prod_i(1+u X_{i,i})$ (\leanref{parabola\_sidon\_masked\_permanent\_exact}); in~(b), the $\Z/5\Z$ tag isolates $C(h)[S,S]=\begin{psmallmatrix}0&X\\I_n&0\end{psmallmatrix}$ of permanent $\per X$ (\leanref{permanent\_bipartite\_marked}); in~(c), the $n-1$ internal connectors per group leave one unmatched port forcing a bijection with $S_n$ (\leanref{degree3\_port\_connector\_permanent\_exact}).
+\end{proof}
+
+\begin{remark}[One degree-3 port matrix connecting permanent hardness and $O(N)$ linear solves~\cite{companion_matrix}]
+The exact same degree-3 port-connector matrix $\mathcal{P}(X)$ of order $N_{\mathrm{port}} = 2n^2 - n$ exhibits a sharp operational dichotomy: its permanent equals $\per(X)$ of the dense $n\times n$ matrix (Proposition~\ref{prop:app-mask}(c)), whereas its operator action and linear solve cost only $O(N_{\mathrm{port}})$ linear work via prepared Schur+Woodbury \texttt{PortAction}/\texttt{PortSolve} in our companion paper~\cite{companion_matrix} ($2.35\times$ faster than C11 CSR, $5.22\times$ faster than SuperLU, and $3{,}259\times$ faster cold than \texttt{FLINT} \texttt{nmod\_mat}). Likewise, removing the single $0$-$1$ diagonal mask on $\F_5^d$ ($N=5^d$) transitions immediately from $\mathrm{VNP}$-complete permanents to $O(N^2\log N)$ zero-multiply radix-5 products and $O(N\log N)$ exact $\Q$-solves.
+\end{remark}
+
+% ============================================================================
+\section{Discussion: Deduction, Analogy, and Why Formalization Cannot Stand Alone}
+\label{sec:discussion}
+
+Stepping from our machine-checked dual audit to a broader methodological interpretation, the parallel specification fractures documented across Claude's $\mathrm{VP}\neq\mathrm{VNP}$ release (Sections~\ref{sec:decoder}--\ref{sec:k3}) and OpenAI's $\omega_F = 9/4$ release (Section~\ref{sec:openai})---together with the algebraic forcing cliffs of Section~\ref{sec:boundaries}---reflect a deeper structural reality of formal thought. One cannot use deductive reasoning without someone, somewhere, having first used inductive reasoning (usually analogies) to first establish axioms. Therefore all deductive reasoning is fundamentally flawed because it relies upon induction. However, without the use of these two systems together as abduction, human-like thought and comprehension do not occur. Without this spark of creativity and the inherent risk of failure, true novel progress does not occur.
+
+This is the issue raised by G\"odel and Tarski in their incompleteness and semantic undefinability theorems~\cite{godel31,tarski36}, and any mind that remains useful must fall into this unavoidable error. We are reminded of the difference between a stochastic parrot of old pre-LLM design (rote Markov or $n$-gram sequence tables) versus modern neural networks. Comprehension does not come from perfection, but from the inherent risk and variability of a system that has the capability of both coherence and the variability found in overlapping definitions and reliance upon the network of relationships between concepts to identify the similarity of high-dimensional geometry to identify high probability of shared structure---in a word, analogy.
+
+Thus all throughout physics and theoretical computer science, we have a problem of conflating the map with the territory. We have those who assume that well-assembled mathematics with a high degree of coherence is a proxy for truth, yet this is like a million lines of code compiling: it does not necessarily do anything of value. The map does not necessarily match the territory. We can build elaborate machines that do not actually function no matter how well they fit together: they may, in essence, be an exponentially longer loop of gears that is odd in number and therefore can never turn together, locked in place despite pairwise local meshing; or---even with perfect global formal coherence across every compiled step---still fail to run. Checking the entire collection of local coherences can assure global formal coherence without comprehending a gestalt (\emph{local meshing} $\neq$ \emph{global consistency} $\neq$ \emph{functional purpose}): the gestalt is the difference between a well-fitted, \emph{assembled} set of parts that does nothing---or solves an unintended altered specification---and an assembled set of parts that performs the task of an engine. Likewise, mistaking a restrictive formal map---such as the single-product indeterminate circuit model behind $\omega_F = 9/4$~\cite{tensorvalue,squareexponent}---for the entire computational territory obscures the structured-incidence, amortized generic-base update, and finite-word bit-plane regimes explored outside Proposition~\ref{prop:app-grid}'s grid hypothesis in our companion paper~\cite{companion_matrix}.
+
+This is why human readability and human comprehension have been paramount in the acceptance of new mathematical truth, and why Lean formalization alone cannot stand alone any more than any other formal system can stand alone. We have simply found another place to slam into G\"odel's wall.
+
+Lean formalization is good and valuable. A compiler will always be needed to properly check code, but it requires a non-pedantic and imperfect, ``flexible'' sort of mind to ask if the compiled program is doing something of value. It is this author's contention that this imperfection of flexibility---which allows analogy to be the dominant mode over coherence---plays the yin to the yang of coherence and together allows a mind to emerge rather than a stochastic parrot. This imperfection is the seed of what we value about what we call a conscious mind.
+
+% ============================================================================
+\subsection*{Reproducibility and Hexagon Provenance Manifest}
+\label{sec:repro}
+
+The companion verification archive (\texttt{paper1\_hexagon\_claude\_audit/}, distributed under \texttt{LICENSE} including full Apache-2.0 notices for the 10-span \texttt{NS1/Machine.lean} excerpt and adapted predicates) provides deterministic one-command verification:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Pinned Lean~4 Formalization (\texttt{lean/}):} Pinned to \texttt{leanprover/\allowbreak lean4:\allowbreak v4.28.0-rc1} and \texttt{mathlib4} commit \texttt{507f18fc\allowbreak 9044549f\allowbreak c730d8d0\allowbreak 270521e3\allowbreak b090360a} in both \texttt{lakefile.toml} and \texttt{lake-\allowbreak manifest.json}. Running \texttt{python verify\_lean.py} verifies all 10 whitespace-normalized SHA-256 spans of \texttt{NS1/Machine.lean} against \texttt{upstream\_\allowbreak ns1\_spans.json} (while Case Study~II quotations are pinned to \texttt{openai/math} commit \texttt{231fff3d84657fd4e36282e32c099d048bbe6b68}, manuscript PDF SHA-256 \texttt{ddde9ab77555\dots}, \texttt{lean/docs/379.md} SHA-256 \texttt{46db2c1905f4\dots}), executes \texttt{lake build}, extracts complete theorem signatures, and runs kernel-level \texttt{\#print axioms} checks across all 126 public theorems in \texttt{Claude\allowbreak Refutation.lean} (64 theorems), \texttt{OpenAI\allowbreak Refutation.lean} (16 theorems), and \texttt{Permanent\allowbreak Boundaries.lean} (46 theorems), writing \texttt{lean\_\allowbreak verification\_\allowbreak receipt.json}. Every formal declaration in Table~\ref{tab:lean-map} is checked by the Lean~4 kernel, while our prose explicitly distinguishes kernel-checked identities from four written literature/premise bridges: (i)~matrix specialization $Z(s,X)$ reducing $W_b(Z(s,X))$ to the subset polynomial in Theorem~\ref{thm:completion-perm} alongside Valiant's $\mathrm{VNP}$-completeness theorem~\cite{valiant79}; (ii)~monomial expansion supplying premise \texttt{hC} in Proposition~\ref{prop:window-repair} plus variable-wire headroom in \leanref{dagTruncOps}; (iii)~FWHT operation counts and feeding OpenAI's Euclidean-price bound~\cite{prices} and Claude's Appendices~E.6--E.7 reduction~\cite{claude} into \leanref{two\_hub\_log\_size\_at\_width\_threshold} in Proposition~\ref{prop:app-flat}; and (iv)~Strassen's 1973 division-elimination theorem~\cite{strassen73} over infinite fields in Proposition~\ref{prop:app-grid}.
+  \item \textbf{Manuscript Source (\texttt{manuscript/}):} \texttt{main\_hexagon.tex} (Hexagon 3-author edition), \texttt{main.tex} (archival single-author mirror), and \texttt{gears\_local\_vs\_global.jpg} compile cleanly under \texttt{pdflatex} with zero external BibTeX dependencies.
+\end{enumerate}
+
+{\scriptsize
+\renewcommand{\arraystretch}{1.09}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\caption{Exact concordance between manuscript theorems and compiled Lean~4 declarations (\texttt{lean/}, 126 public theorems across 3 modules, \texttt{lake build} exit code 0, $10/10$ upstream \texttt{NS1} SHA-256 spans matched, all \texttt{\#print axioms} $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$).}
+\label{tab:lean-map}\\
+\toprule
+Manuscript Result & Lean~4 Module \& Exact Line(s) & Verified Lean~4 Theorem Identifier(s) \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\scriptsize\textbf{Table~\thetable\ (continued):} Exact concordance between manuscript theorems and compiled Lean~4 declarations.}\\
+\toprule
+Manuscript Result & Lean~4 Module \& Exact Line(s) & Verified Lean~4 Theorem Identifier(s) \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\scriptsize\emph{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Thm.~\ref{thm:decoder-split}(a)--(d) (Case~I \texttt{NS1} splits) & \texttt{ClaudeRefutation.lean:\allowbreak 308,\allowbreak 415,\allowbreak 466,\allowbreak 2133,\allowbreak 2168,\allowbreak 2389,\allowbreak 2443} & \leanref{claude\_31node\_value\_split}, \leanref{claude\_nondet\_r\_guesses\_split}, \leanref{claude\_halting\_promise\_split}, \leanref{claude\_187node\_k1\_finite\_support\_split}, \leanref{claude\_187node\_k1\_dyadic\_aliasing\_masks\_run\_split}, \leanref{no\_shared\_automaton\_across\_evaluators}, \leanref{claude\_29node\_input\_independent\_split} \\
+Thm.~\ref{thm:no-rewrite} (Machine probes \& no data repair) & \texttt{ClaudeRefutation.lean:\allowbreak 526,\allowbreak 549,\allowbreak 2288} & \leanref{tree\_eq\_of\_forall\_probe\_eq}, \leanref{no\_universal\_data\_only\_repair}, \leanref{ev\_and\_strictEv\_probeToFm\_exact} \\
+Prop.~\ref{prop:tally-collapse} (K.5--K.6 dyadic \& $\F_{17}$ aliasing) & \texttt{ClaudeRefutation.lean:\allowbreak 1830,\allowbreak 1908,\allowbreak 1924,\allowbreak 1972,\allowbreak 2000,\allowbreak 2036} & \leanref{dyadic\_digit\_box\_card}, \leanref{dyadicTallyWeight\_image\_card}, \leanref{claude\_k5\_tally\_collapse\_8\_7}, \leanref{claude\_k6\_prime\_field\_monomial\_card\_le}, \leanref{claude\_k6\_zmod17\_monomial\_collapse}, \leanref{claude\_composed\_tally\_diff\_pow} \\
+Thm.~\ref{thm:completion-perm} (Canonical-ray $\per X$ extraction) & \texttt{ClaudeRefutation.lean:\allowbreak 590,\allowbreak 624,\allowbreak 638,\allowbreak 697,\allowbreak 787} & \leanref{matching\_of\_hits}, \leanref{hitWeight\_permGraph}, \leanref{hitWeight\_nonmatching}, \leanref{off\_ray\_completion\_extracts\_permanent}, \leanref{permRayPoly\_agrees\_on\_canonicalRay} \\
+Prop.~\ref{prop:window-repair} (Shared-DAG $N^3 L$ window repair) & \texttt{ClaudeRefutation.lean:\allowbreak 937,\allowbreak 1101,\allowbreak 1137,\allowbreak 1165,\allowbreak 1442,\allowbreak 1778} & \leanref{oneAddU\_truncMul\_geomInv}, \leanref{dagEvalTrunc\_eq\_toTruncSeries\_evalPoly}, \leanref{dagWindowRepairOps\_le\_cubic}, \leanref{windowInputPrepOps\_le}, \leanref{row\_affine\_length\_window\_specialization}, \leanref{dag\_row\_affine\_length\_window\_repair\_exact} \\
+Prop.~\ref{prop:app-flat} (Cycle, 2-hub \& $b$-hub Walsh bounds) & \texttt{PermanentBoundaries.lean:\allowbreak 792,\allowbreak 856,\allowbreak 992,\allowbreak 1125,\allowbreak 1141,\allowbreak 1158,\allowbreak 1173,\allowbreak 1188} & \leanref{identity\_diff\_matrix\_eq\_one}, \leanref{cycle\_diff\_walsh\_contraction}, \leanref{two\_hub\_joint\_walsh\_contraction\_scaled}, \leanref{two\_hub\_joint\_walsh\_contraction}, \leanref{two\_hub\_spoke\_saving}, \leanref{two\_hub\_log\_size\_comparison}, \leanref{two\_hub\_log\_size\_at\_width\_threshold}, \leanref{b\_hub\_cycle\_arc\_domain\_card} \\
+Thm.~\ref{thm:lemma24-collapse}(a)--(b) (Case~II Lemma~2.4 $\F_q$ \& $\F_4/\F_2$ rank) & \texttt{OpenAIRefutation.lean:\allowbreak 54,\allowbreak 74,\allowbreak 95,\allowbreak 111,\allowbreak 157,\allowbreak 172,\allowbreak 266,\allowbreak 294,\allowbreak 612} & \leanref{finiteField\_pow\_card\_sub\_self\_ne\_zero}, \leanref{finiteField\_pow\_card\_sub\_self\_eval\_zero}, \leanref{lemma24\_no\_regular\_point\_over\_finiteField}, \leanref{lemma24\_valid\_rational\_identity\_no\_ground\_eval}, \leanref{f4MulTensor\_no\_rank2\_over\_f2}, \leanref{f4MulTensor\_rank3\_over\_f2}, \leanref{f4MulTensor\_rank2\_over\_f4}, \leanref{extension\_rank\_bound\_does\_not\_transfer\_to\_groundField}, \leanref{f4MulTensor\_no\_rank1\_over\_f4} \\
+Prop.~\ref{prop:openai-cost-zariski} (Case~II scalar cost \& $\F_q$ Zariski) & \texttt{OpenAIRefutation.lean:\allowbreak 363,\allowbreak 384,\allowbreak 476,\allowbreak 531,\allowbreak 560,\allowbreak 701} & \leanref{scalarMulChain\_printedNonscalarCost\_zero}, \leanref{scalarMulChain\_leanProductQuotientCount\_eq}, \leanref{unbounded\_gap\_printedNonscalar\_vs\_leanProductQuotientCount}, \leanref{finiteField\_every\_subset\_zariskiClosed\_over\_groundField}, \leanref{finiteField\_groundField\_borderRank\_collapses\_to\_rank}, \leanref{unbounded\_gap\_scalarDiv\_printedNonscalar\_vs\_leanProductQuotientCount} \\
+Prop.~\ref{prop:formal-vs-pointwise} (Pointwise vs.\ \texttt{FormalCorrect}) & \texttt{OpenAIRefutation.lean:\allowbreak 584} & \leanref{pointwise\_matrixMul\_without\_formalCorrect\_over\_finiteField} \\
+Prop.~\ref{prop:app-grid} (Infinite Cartesian-grid rational forcing) & \texttt{PermanentBoundaries.lean:\allowbreak 57,\allowbreak 120,\allowbreak 160,\allowbreak 180,\allowbreak 215} & \leanref{mvPoly\_eq\_zero\_of\_eval\_zero\_on\_infinite\_grid}, \leanref{finite\_branch\_cartesian\_grid\_forces\_poly}, \leanref{finite\_branch\_cartesian\_grid\_forces\_permanent}, \leanref{finite\_branch\_rational\_cartesian\_grid\_forces\_poly}, \leanref{finite\_branch\_rational\_cartesian\_grid\_forces\_permanent} \\
+Prop.~\ref{prop:app-mask} ($25n^2$ Sidon, $(\Z/5\Z)^d$ mask \& deg-3 $\per$) & \texttt{PermanentBoundaries.lean:\allowbreak 343,\allowbreak 419,\allowbreak 576,\allowbreak 657,\allowbreak 714,\allowbreak 1216,\allowbreak 1463,\allowbreak 1528,\allowbreak 1570,\allowbreak 1754,\allowbreak 2124} & \leanref{char5\_translation\_permanent\_frobenius}, \leanref{permanent\_bipartite\_marked}, \leanref{five\_group\_masked\_permanent\_reduction}, \leanref{routed\_laurent\_border}, \leanref{circuit\_specialize\_and\_scale}, \leanref{parabola\_sidon\_offdiag\_injective}, \leanref{parabola\_sidon\_masked\_permanent\_exact}, \leanref{parabola\_sidon\_unmasked\_char5\_frobenius}, \leanref{parabola\_sidon\_masked\_permanent\_order\_bound}, \leanref{portConnectorMatrix\_order\_and\_degree\_le\_three}, \leanref{degree3\_port\_connector\_permanent\_exact} \\\end{longtable}
+}
+
+\ifdefined\HEXAGONBUILD
+\paragraph{Provenance Statement (Hexagon Disclosure).}
+Human-directed research scoped, conceived, and supervised by Shiva Meucci. AI systems (\emph{Google Gemini~4 Carbon} and \emph{OpenAI GPT~6.2 Astra}) were used for Lean~4 formalization engineering against \texttt{Mathlib4}, counterexample isolation, shared-DAG series-repair formalization, certificate orchestration, and manuscript drafting. All mathematical reductions, specification counterexamples, complexity bounds, and deterministic verification requirements were directed by Shiva Meucci and independently checked by the Lean~4 kernel (\texttt{v4.28.0-rc1}; see \texttt{AI\_DISCLOSURE\_AND\_PROVENANCE.md}).
+\else
+\paragraph{Acknowledgments.}
+AI tools (\emph{Google Gemini~4 Carbon} and \emph{OpenAI GPT~6.2 Astra}) assisted with Lean~4 proof formalization against \texttt{Mathlib4} and manuscript drafting. All mathematical formulations, counterexample constructions, and verification checks were directed and verified by the author.
+\fi
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{1.1pt}
+
+\bibitem{claude}
+Claude (Anthropic). \emph{$\mathrm{VP} \neq \mathrm{VNP}$ over every field}. Preprint \texttt{hexagon:2611.00954v1}, November 23, 2026.
+
+\bibitem{statement}
+Anthropic. \emph{Formal statements and Lean~4 development for $\mathrm{VP} \neq \mathrm{VNP}$} (\texttt{Statement.lean}, \texttt{NS1/\allowbreak Machine.lean}). GitHub repository \texttt{anthropics/\allowbreak formal-math}, commit \texttt{11b6c7e3c927}, November 2026.
+
+\bibitem{issue}
+nousentllc. \emph{vp-vnp paper: clarify the polynomial in Lemma~K.3 and zero-weight runs in Proposition~I.1}. Public issue~57 on \texttt{anthropics/formal-math}, November 26, 2026.
+
+\bibitem{prices}
+OpenAI. \emph{Euclidean geometry in the asymptotic spectrum of tensors}. Preprint (\texttt{openai/math}), Theorem~1.1, November 24, 2026.
+
+\bibitem{openai}
+OpenAI. \emph{Circuit lower bounds for Hamiltonian cycle and the permanent}. Preprint and Lean~4 formalization (\texttt{openai/math}), November 24, 2026.
+
+\bibitem{tensorvalue}
+M.~L.~Do\u{g}an, V.~Lysikov, K.~Sakabe, and M.~Walter. \emph{Tensor value and the $9/4$ bound for matrix multiplication}. arXiv:2611.09716, November 6, 2026.
+
+\bibitem{squareexponent}
+OpenAI. \emph{The matrix multiplication exponent is nine fourths}. Preprint (\texttt{openai/math}), November 24, 2026.
+
+\bibitem{openaimath}
+OpenAI. \emph{Formal statements, challenge comparators, and Lean~4 development for matrix multiplication and spectral books} (\texttt{ComparatorChallenges/\allowbreak MatrixExponent.lean}, \texttt{OAI/\allowbreak LinearAlgebra/\allowbreak SpectralBooks/\allowbreak *}, \texttt{lean/\allowbreak docs/\allowbreak 379.md}). GitHub repository \texttt{openai/\allowbreak math}, commit \texttt{231fff3d8465}, November 2026.
+
+\bibitem{companion_matrix}
+S.~Meucci. \emph{The $N^{2.25}$ Barrier Is a Model, Not a Law: Exact $O(N^2 \log N)$ Incidence Kernels, Zero-Multiplier Engines, and Sub-2-Byte LLM Acceleration}. Companion preprint and formal/C11/RTL/Rust verification archive, December 2026.
+
+\bibitem{valiant79}
+L.~G.~Valiant. Completeness classes in algebra. In \emph{Proc.\ 11th Annu.\ ACM Symp.\ Theory of Computing (STOC)}, 1979, pp.~249--261, Theorem~2.
+
+\bibitem{strassen73}
+V.~Strassen. Vermeidung von Divisionen. \emph{J.\ Reine Angew.\ Math.}\ \textbf{264} (1973), 184--202.
+
+\bibitem{brualdi}
+R.~A.~Brualdi and M.~Newman. Some theorems on the permanent. \emph{J.\ Res.\ Nat.\ Bur.\ Standards B} \textbf{69B} (1965), 159--163.
+
+\bibitem{mathlib}
+The mathlib Community. The Lean mathematical library. In \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP)}, 2020, pp.~367--381.
+
+\bibitem{godel31}
+K.~G\"odel. \"Uber formal unentscheidbare S\"atze der Principia Mathematica und verwandter Systeme~I. \emph{Monatsh.\ Math.\ Phys.}\ \textbf{38} (1931), 173--198.
+
+\bibitem{tarski36}
+A.~Tarski. Der Wahrheitsbegriff in den formalisierten Sprachen. \emph{Studia Philos.}\ \textbf{1} (1936), 261--405.
+
+\end{thebibliography}
+
+\end{document}
