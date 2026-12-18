@@ -1,6 +1,7 @@
 # The Map Is Not the Territory: When Zero-`sorry` Lean Proofs Quietly Change the Theorem in Claude's `VP != VNP` and OpenAI's `N^(9/4)` Releases
 
 [![Paper Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25391003.svg)](https://doi.org/10.5281/zenodo.25391003)
+[![Software Archive DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25391308.svg)](https://doi.org/10.5281/zenodo.25391308)
 
 Self-contained formal verification archive (`126` Lean 4 public theorems across `3` modules: `122` original + `4` excerpted `NS1` helper lemmas, `0` `sorry`, `0` `native_decide`, `0` custom axioms, `10/10` upstream `NS1/Machine.lean` SHA-256 spans verified; sharing `7` self-contained `CartesianGridBoundary` theorems with Companion Paper 2's `118` theorems for `237` distinct machine-checked theorems total) and dual Hexagon / archival LaTeX manuscript bundle.
 
