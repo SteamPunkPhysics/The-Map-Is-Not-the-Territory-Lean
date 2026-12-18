@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PaperProofs.ClaudeRefutation.claude_31node_value_split",
+    "PaperProofs.ClaudeRefutation.claude_29node_input_independent_split",
+    "PaperProofs.ClaudeRefutation.claude_halting_promise_split",
+    "PaperProofs.OpenAIRefutation.lemma24_no_regular_point_over_finiteField",
+    "PaperProofs.OpenAIRefutation.f4MulTensor_rank3_over_f2",
+    "PaperProofs.OpenAIRefutation.extension_rank_bound_does_not_transfer_to_groundField",
+    "PaperProofs.OpenAIRefutation.unbounded_gap_printedNonscalar_vs_leanProductQuotientCount",
+    "PaperProofs.OpenAIRefutation.finiteField_groundField_borderRank_collapses_to_rank",
+    "PaperProofs.OpenAIRefutation.pointwise_matrixMul_without_formalCorrect_over_finiteField",
+    "PaperProofs.PermanentBoundaries.finite_branch_rational_cartesian_grid_forces_permanent",
+    "PaperProofs.PermanentBoundaries.portConnectorMatrix_order_and_degree_le_three",
+    "PaperProofs.PermanentBoundaries.degree3_port_connector_permanent_exact"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

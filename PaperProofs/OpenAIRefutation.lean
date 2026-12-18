@@ -1,3 +1,5 @@
+module
+
 /-
 Formal specification audit of OpenAI's November 24, 2026 matrix multiplication lower-bound
 manuscript (`omega_F = 9/4` over every field) versus its Lean 4 / Mathlib formalization
@@ -26,12 +28,17 @@ Formalized boundary theorems:
      `finiteField_groundField_borderRank_collapses_to_rank`,
      `pointwise_matrixMul_without_formalCorrect_over_finiteField`).
 -/
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.ZMod.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.Coeff
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace PaperProofs.OpenAIRefutation
 
@@ -45,7 +52,7 @@ private theorem mvPoly_X_pow_eq_monomial {R I : Type*} [CommSemiring R] (v : I) 
   induction n with
   | zero => simp [MvPolynomial.monomial_zero']
   | succ n ih =>
-    rw [pow_succ, ih, MvPolynomial.X, MvPolynomial.monomial_mul, one_mul, Finsupp.single_add]
+    rw [pow_succ, ih, MvPolynomial.X, MvPolynomial.monomial_mul_monomial, one_mul, Finsupp.single_add]
 
 /-- **Nonzero Formal Vanishing Binomial Over Every Finite Field
 (`finiteField_pow_card_sub_self_ne_zero`):**
@@ -62,11 +69,9 @@ theorem finiteField_pow_card_sub_self_ne_zero {F I : Type*}
     have hv := congrArg (fun f : I →₀ ℕ => f v) heq
     simp only [m, Finsupp.single_eq_same] at hv
     omega
-  have hc := congrArg (MvPolynomial.coeff m) hzero
-  rw [MvPolynomial.coeff_sub, mvPoly_X_pow_eq_monomial, MvPolynomial.X,
-    MvPolynomial.coeff_monomial, MvPolynomial.coeff_monomial, if_pos rfl, if_neg hm_ne,
-    sub_zero, MvPolynomial.coeff_zero] at hc
-  exact one_ne_zero hc
+  rw [sub_eq_zero, mvPoly_X_pow_eq_monomial, MvPolynomial.X,
+    MvPolynomial.monomial_left_inj one_ne_zero] at hzero
+  exact hm_ne hzero.symm
 
 /-- **Identical Pointwise Vanishing on `F^I` (`finiteField_pow_card_sub_self_eval_zero`):**
 Over every finite field `F`, `X_v^|F| - X_v` evaluates to `0` at every ground-field point
@@ -722,3 +727,5 @@ theorem unbounded_gap_scalarDiv_printedNonscalar_vs_leanProductQuotientCount
     simp [scalarDivChain, stepLeanProdQuot, repeatQuotZero_lean_count m 1]
 
 end PaperProofs.OpenAIRefutation
+
+end

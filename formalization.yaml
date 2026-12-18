@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Specification Fidelity and Permanent Boundaries in Formalized Algebraic Circuit Lower Bounds"
+  description: >-
+    Lean 4 / Mathlib formalization (126 theorems across three modules, with twelve principal
+    statements audited in Challenge.lean) analyzing specification fidelity in two frontier-AI
+    algebraic-complexity releases alongside algebraic permanent hardness boundaries.
+    First, for the NS1 tree-evaluation machine of Anthropic's November 2026 VP != VNP preprint
+    (hexagon:2611.00954v1), we prove that replacing Section I.1's strict unary formula-tag grammar
+    with Appendix Q's right-spine length decoder (Fm.ofTree) under dynamic opcode 6 splits identical
+    canonical programs in accepting-run count and scalar weight sum (1 versus 0 on a 31-node
+    program-input pair and across all external input pairs on a 29-node fixed program) and in
+    halting behavior (53-node self-application halting under StrictEv while admitting no finite Ev
+    derivation). Second, for OpenAI's November 2026 matrix-exponent release (omega_F = 9/4), we
+    prove that over every finite field F of order q and matrix order s > 0, nonzero polynomials
+    X_v^q - X_v != 0 vanish across all of F^(2 s^2) (precluding ground-field regular-point
+    evaluation and separating pointwise matrix multiplication from MvPolynomial formal identity),
+    the ground-field Zariski topology on F^I is discrete so ground-field geometric border rank
+    collapses to exact rank, bilinear tensor rank drops strictly under quadratic field extension
+    on F_4 / F_2 multiplication (rank 2 over F_4 versus exact rank 3 over F_2), and charging +1
+    for scalar multiplications in productQuotientCount creates an unbounded 0-versus-m cost gap
+    against printed nonscalar gate complexity on programs computing X_v. Third, over any integral
+    domain R, any finite family of rational polynomial branches covering the n x n permanent on an
+    infinite Cartesian grid forces one branch to equal the formal indeterminate permanent in
+    Frac(R[X]), and universal degree-3 (at most 3 nonzeros per row and column) bipartite
+    port-connector matrices E(X) of order 2 n^2 - n satisfy per(E(X)) = per(X) and
+    [t^(2 n^2 - n)] per(B + t E(X)) = per(X) for every background matrix B.
+  authors: ["Shiva Meucci"]
+  responsible_maintainers: ["Shiva Meucci"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["cs.CC", "cs.LO", "math.RA"]
+  msc2020: ["68Q17", "68V20", "15A15"]
+
+sources:
+  - title: "The Map Is Not the Territory: When Zero-sorry Lean Proofs Quietly Change the Theorem in Claude's VP != VNP and OpenAI's N^(9/4) Releases"
+    authors: ["Shiva Meucci"]
+    type: paper
+    id: "doi:10.5281/zenodo.25391003"
+    location: "https://zenodo.org/records/25391003"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion manuscript (also deposited as hexagon:2612.03980) whose Theorems 2.1, 3.1, and Appendices A-B are formalized here."
+  - title: "VP != VNP over every field"
+    authors: ["Claude (Anthropic)"]
+    type: paper
+    id: "hexagon:2611.00954v1"
+    location: "https://hexagonmath.org/2611.00954v1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Source of the printed Section I.1 strict-unary tag specification versus Appendix Q's right-spine decoder audited in Case Study I."
+  - title: "The matrix multiplication exponent is nine fourths"
+    authors: ["OpenAI"]
+    type: paper
+    location: "https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Source of printed Lemma 2.4 and Corollary 1.2 nonscalar gate complexity bounds audited against finite-field and gate-counter models in Case Study II."
+  - title: "Completeness classes in algebra"
+    authors: ["Leslie G. Valiant"]
+    type: paper
+    id: "doi:10.1145/800135.804419"
+    relationship: background
+    note: "Standard VNP-completeness reference for the matrix permanent."
+  - title: "Vermeidung von Divisionen"
+    authors: ["Volker Strassen"]
+    type: paper
+    id: "doi:10.1515/crll.1973.264.184"
+    relationship: background
+    note: "Classical regular-point power-series division-elimination method over infinite fields."
+
+related_formalizations:
+  - id: "https://github.com/anthropics/formal-math/commit/11b6c7e3c927df2658f513b6b68ea7f8929c62c5"
+    relationship: other
+    note: "Excerpts 10 minimal Apache-2.0 NS1 machine declarations (Tree, Fm, Run, Ev) from vp-vnp/NS1/Machine.lean to compare directly against Section I.1's strict unary decoder StrictEv."
+  - id: "https://github.com/openai/math/commit/231fff3d84657fd4e36282e32c099d048bbe6b68"
+    relationship: other
+    note: "Independent clean-room formalization comparing printed nonscalar gate complexity against total product/quotient step counts and FormalCorrect MvPolynomial semantics."
+
+status:
+  scope: >-
+    Proves all 126 formal theorems in PaperProofs (including the 12 principal Challenge statements)
+    with zero sorry and standard Lean core axioms only. As stated in Section 6 of the companion
+    manuscript, four literature reductions cited in prose (Valiant's VNP-completeness of the
+    permanent, Strassen's 1973 infinite-field division-elimination theorem, FWHT arithmetic counts,
+    and monomial expansion supplying premise hC of Proposition 2.6) are cited from the literature
+    rather than re-formalized in Lean; no unconditional separation of VP and VNP or refutation of
+    OpenAI's algebraic-closure proof of omega_F = 9/4 is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Google Gemini 4 Carbon", "OpenAI GPT 6.2 Astra"]
+      framework: "Antigravity"
+      tool_setup: "Human-directed Lean 4 / Mathlib formalization engineering, counterexample construction, and specification-alignment auditing."
+  notes: >-
+    Conceived, scoped, and supervised by Shiva Meucci, with AI assistance for Lean 4 proof
+    elaboration against Mathlib and manuscript drafting. All formal statements and counterexamples
+    were verified against the Lean 4 kernel.
+
+review:
+  status: self-assessed
+  notes: "Kernel-checked via lake build and lake comparator against Mathlib v4.37.1, plus multi-pass AI statement-to-prose alignment audits. No external journal peer review is claimed."

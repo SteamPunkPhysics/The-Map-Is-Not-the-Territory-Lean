@@ -1,3 +1,5 @@
+module
+
 /-
 Core NS1 machine declarations excerpted from Anthropic, PBC, copyright 2026, Apache-2.0.
 Source: anthropics/formal-math commit 11b6c7e3c927df2658f513b6b68ea7f8929c62c5, vp-vnp/NS1/Machine.lean.
@@ -5,17 +7,24 @@ Unneeded declarations and comments omitted; layout adapted for standalone verifi
 All theorems and counterexample constructions in `PaperProofs.ClaudeRefutation` are original
 formal verification artifacts for the companion manuscript.
 -/
-import Mathlib.Algebra.Ring.Int.Defs
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Powerset
-import Mathlib.LinearAlgebra.Matrix.Permanent
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Tactic
+public import Mathlib.Algebra.Ring.Int.Defs
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.LinearAlgebra.Matrix.Permanent
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Algebra.MvPolynomial.Coeff
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace PaperProofs.ClaudeRefutation
 
@@ -406,7 +415,7 @@ theorem strictEv_iterOuter_payload6 (k : ℕ) (θ : List Bool → ℤ) :
   | zero => exact strictEv_outer_payload 6 θ
   | succ k ih =>
     have h := StrictEv.cons (strictEv_outer_payload 6 θ) ih
-    simpa using h
+    simpa [iterOuter] using h
 
 /-- **Counterexample 2 (`2^r` vs `0` Nondeterministic Accepting-Runs Split):**
 For every `k : ℕ` (denoting `r = k + 1 ≥ 1` paired executions of `outer` on `payload 6`),
@@ -699,8 +708,8 @@ theorem off_ray_completion_extracts_permanent [CommSemiring R] (x : Matrix V V R
       Polynomial.monomial a.card (hitWeight (R := R) a * ∏ e ∈ a, x e.1 e.2)).coeff
       (Fintype.card V) = x.permanent := by
   classical
-  rw [Polynomial.finset_sum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  rw [Polynomial.finsetSum_coeff]
+  simp only [Polynomial.coeff_monomial, Finsupp.single_apply, eq_comm]
   rw [← weighted_support_sum_eq_permanent x, Finset.powersetCard_eq_filter, Finset.sum_filter]
 
 /-- Scaled canonical ray matrix `t • c_w` on `m + 1` rows (`Fin (m + 1)`) and columns `Option Bool`
@@ -762,7 +771,7 @@ private theorem canonicalWordPoly_on_ray {R : Type*} [CommSemiring R] {m : ℕ}
   · intro hnot
     exact False.elim (hnot (Finset.mem_univ ℓ))
 
-private theorem cellRow_lt {n : ℕ} (i j : Fin n) : i.val * n + j.val < n * n + 1 := by
+theorem cellRow_lt {n : ℕ} (i j : Fin n) : i.val * n + j.val < n * n + 1 := by
   have h1 : (i.val + 1) * n ≤ n * n := Nat.mul_le_mul_right n i.isLt
   have h2 : i.val * n + j.val < (i.val + 1) * n := by
     calc i.val * n + j.val < i.val * n + n := Nat.add_lt_add_left j.isLt _
@@ -1189,7 +1198,7 @@ noncomputable def ofTruncSeries {R : Type*} [Semiring R] {ℓ : ℕ}
 theorem toTruncSeries_ofTruncSeries {R : Type*} [Semiring R] {ℓ : ℕ}
     (s : TruncSeries R ℓ) : toTruncSeries ℓ (ofTruncSeries s) = s := by
   funext m
-  simp only [toTruncSeries, ofTruncSeries, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
+  simp only [toTruncSeries, ofTruncSeries, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
   rw [Finset.sum_eq_single m]
   · simp
   · intro b _ hbm
@@ -1799,7 +1808,7 @@ theorem dag_row_affine_length_window_repair_exact {N L : ℕ} {V J A R : Type*}
     dsimp [truncEnv]
     rw [dagEvalTrunc_eq_toTruncSeries_evalPoly, hC]
     funext k
-    simp only [toTruncSeries, Polynomial.finset_sum_coeff]
+    simp only [toTruncSeries, Polynomial.finsetSum_coeff]
     apply Finset.sum_congr rfl
     intro j _
     exact congrFun (toTruncSeries_monomialWindowPoly_eq b0 Y_letter ℓ hℓ (c j) (req j)) k
@@ -2484,3 +2493,5 @@ theorem claude_29node_input_independent_split :
 end ProbeOperationalAndNoSharedAutomaton
 
 end PaperProofs.ClaudeRefutation
+
+end

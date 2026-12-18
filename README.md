@@ -11,15 +11,16 @@ For the constructive matrix-multiplication companion paper (`O(N^2 log N)` proje
 
 ## Directory Layout
 
-- `LICENSE` — MIT license for original verification scripts and Lean 4 formalizations; CC-BY-4.0 for manuscript prose; Apache-2.0 attribution and full license text for the 10-span `anthropics/formal-math` `NS1/Machine.lean` audit excerpt and adapted predicates.
+- `LICENSE` & `NOTICE` — Apache License 2.0 (`Apache-2.0`) covering the repository formalization snapshot, with full third-party Apache-2.0 attributions in `NOTICE`.
+- `formalization.yaml`, `Challenge.lean`, `Solution.lean`, & `comparator.json` — Palomar Registry / `lake comparator` specification-audit package (`12` principal statements in `Challenge.lean` verified against `Solution.lean` and `PaperProofs`).
 - `AI_DISCLOSURE_AND_PROVENANCE.md` — Standardized Hexagon AI collaboration, toolchain, and verification provenance manifest.
 - `manuscript/`
   - `main_hexagon.tex` & `main_hexagon.pdf` — **Hexagon 3-Author Edition** (`\author{Shiva Meucci \and Gemini 4 Carbon \and GPT 6.2 Astra}` with Hexagon **Provenance Statement**).
   - `main.tex` & `main.pdf` — **Single-Author Archival Edition** (`\author{Shiva Meucci}` with AI disclosure in **Acknowledgments**).
   - `gears_local_vs_global.jpg` — Figure 1 mechanical gear-loop diagram illustrating local pairwise meshing vs. global odd-cycle deadlock.
 - `lean/`
-  - `lean-toolchain` — `leanprover/lean4:v4.28.0-rc1`
-  - `lakefile.toml` & `lake-manifest.json` — Pinned identically to `leanprover-community/mathlib4` commit `507f18fc9044549fc730d8d0270521e3b090360a`.
+  - `lean-toolchain` (root) — `leanprover/lean4:v4.37.1`
+  - `lakefile.toml` & `lake-manifest.json` (root) — Pinned identically to `leanprover-community/mathlib4` `v4.37.1` commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`.
   - `upstream_ns1_spans.json` — Exact upstream commit, line spans, and whitespace-normalized SHA-256 digests for the `10` excerpted `NS1/Machine.lean` declarations.
   - `PaperProofs.lean` — Root import module across all three formal modules (`126` public theorems total):
     - `PaperProofs/ClaudeRefutation.lean` (`64` theorems: `60` original + `4` excerpted `NS1` tree helpers) — Printed-vs.-released `NS1` decoder splits (`29`-node input-independent fixed-program split `claude_29node_input_independent_split`, `31`-node `0` vs. `1`, `0` vs. `2^(k+1)` under iterated guesses, `53`-node short-instance halting divergence, finite-support `187`-node Definition K.1 suffix `[0]`/`[1,0]` multivariate run-tally split and tied-dyadic aliasing, unified dual-evaluator impossibility `no_shared_automaton_across_evaluators`), machine-executed read-only tree probes (`ev_and_strictEv_probeToFm_exact`) & impossibility of universal probe-preserving tree repair, K.5–K.6 dyadic (`16,777,216 -> 1,786`) & finite-field aliasing fibers plus `r`-fold product separation, `O(n^2)` canonical-ray homogeneity (`permRayPoly_agrees_on_canonicalRay`) & permanent extraction (`Lemma K.3`), and end-to-end division-free `TruncSeries` window repair on shared straight-line `DAGCircuit`s (`dag_row_affine_length_window_repair_exact`, `<= N^3 L` circuit cost + `<= 3 N^3 + N^2 q` setup).
@@ -34,9 +35,8 @@ For the constructive matrix-multiplication companion paper (`O(N^2 log N)` proje
 ### 1. Verify All 126 Lean 4 Theorems (`0` `sorry`, Standard Core Axioms Only)
 
 ```powershell
-Set-Location lean
-python verify_lean.py
-Set-Location ..
+lake build
+python lean/verify_lean.py
 ```
 
 ### 2. Compile Manuscript Editions (`Hexagon` and `Archival`)

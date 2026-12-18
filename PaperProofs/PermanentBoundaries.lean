@@ -1,3 +1,5 @@
+module
+
 /-
 Formal verification of permanent hardness boundaries, infinite Cartesian-grid formal polynomial
 forcing, characteristic-5 translation-orbit Frobenius collapse vs. fixed diagonal-mask permanent
@@ -12,25 +14,31 @@ Third-party Apache-2.0 attributions:
      `anthropics/formal-math` commit `11b6c7e3c927df2658f513b6b68ea7f8929c62c5`
      (Copyright (c) 2026 Anthropic, PBC; Apache-2.0), adjusted for local namespace and universes.
 -/
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Data.ZMod.Basic
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.GroupTheory.PGroup
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Permanent
-import Mathlib.Logic.Equiv.Set
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Algebra.MvPolynomial.Coeff
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.Polynomial.Reverse
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Permanent
+public import Mathlib.Logic.Equiv.Set
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace PaperProofs.PermanentBoundaries
 
@@ -336,6 +344,18 @@ theorem permanent_regular_pgroup {G R : Type*} [Group G] [Fintype G] [DecidableE
       rw [Nat.card_eq_fintype_card] at hd
       rw [hd, sum_pow_char_pow]
 
+private theorem permanent_submatrix_equiv {α β R : Type*} [Fintype α] [Fintype β]
+    [DecidableEq α] [DecidableEq β] [CommSemiring R] (e : α ≃ β) (M : Matrix β β R) :
+    (M.submatrix e e).permanent = M.permanent := by
+  unfold Matrix.permanent
+  rw [← (Equiv.permCongr e).sum_comp]
+  apply Finset.sum_congr rfl
+  intro σ _
+  rw [← e.prod_comp]
+  apply Finset.prod_congr rfl
+  intro x _
+  simp [Matrix.submatrix, Equiv.permCongr_apply]
+
 /-- **Characteristic-5 Translation-Orbit Frobenius Permanent Identity
 (`char5_translation_permanent_frobenius`):**
 Over every commutative ring `R` of characteristic `5`, the permanent of the unmasked group
@@ -347,17 +367,23 @@ theorem char5_translation_permanent_frobenius {R : Type*} [CommRing R] [CharP R 
   classical
   letI : Fact (Nat.Prime 5) := ⟨by decide⟩
   let A := Fin d → ZMod 5
-  have hG : IsPGroup 5 (Multiplicative A) := ZModModule.isPGroup_multiplicative
+  have hG : IsPGroup 5 (Multiplicative A) := ZModModule.isPGroup_multiplicative 5 A
   have main := permanent_regular_pgroup hG (fun x : Multiplicative A => h x.toAdd)
   have card : Fintype.card (Multiplicative A) = 5 ^ d := by
     rw [Fintype.card_congr (Multiplicative.toAdd : Multiplicative A ≃ A)]
     simp [A]
-  rw [card] at main
-  convert main using 2
-  · ext y x
+  have hsum : (∑ x : Multiplicative A, h x.toAdd) = ∑ x : A, h x :=
+    Equiv.sum_comp (Multiplicative.toAdd : Multiplicative A ≃ A) h
+  have hsub :
+      (Matrix.of fun (y x : Fin d → ZMod 5) => h (y - x)) =
+        (regularKernel (fun x : Multiplicative A => h x.toAdd)).submatrix
+          (Multiplicative.ofAdd : A ≃ Multiplicative A)
+          (Multiplicative.ofAdd : A ≃ Multiplicative A) := by
+    ext y x
+    dsimp [Matrix.submatrix, regularKernel]
     change h (y - x) = h (-x + y)
     rw [sub_eq_add_neg, add_comm]
-  · exact (Equiv.sum_comp (Multiplicative.toAdd : Multiplicative A ≃ A) h).symm
+  rw [hsub, permanent_submatrix_equiv, main, card, hsum]
 
 end TranslationFrobenius
 
@@ -378,7 +404,7 @@ theorem permanent_fromBlocks_zero21 {m n R : Type*}
     sum_subset (M := R) (subset_univ ((sumCongrHom m n).range : Set (Perm (m ⊕ n))).toFinset) ?_
   · simp_rw [Finset.sum_mul_sum, ← sum_product', univ_product_univ]
     refine sum_nbij (fun σ ↦ σ.fst.sumCongr σ.snd) ?_ ?_ ?_ ?_
-    · intro _ _; simp
+    · intro σ _; rw [Set.mem_toFinset]; exact ⟨σ, rfl⟩
     · intro σ₁ _ σ₂ _ h
       have h2 : ∀ x, Perm.sumCongr σ₁.fst σ₁.snd x = Perm.sumCongr σ₂.fst σ₂.snd x :=
         DFunLike.congr_fun h
@@ -451,7 +477,7 @@ theorem coeff_permanent_guarded {m n R : Type*}
     cases i <;> simp [Q, Matrix.one_apply]
   calc
     (guardedMatrix A).permanent.coeff (Fintype.card n) = Q.permanent := by
-      rw [Matrix.permanent, Polynomial.finset_sum_coeff, Matrix.permanent]
+      rw [Matrix.permanent, Polynomial.finsetSum_coeff, Matrix.permanent]
       apply Finset.sum_congr rfl
       intro σ _
       rw [Fintype.prod_sum_type, Fintype.prod_sum_type]
@@ -1008,7 +1034,6 @@ theorem two_hub_joint_walsh_contraction_scaled {K D : Type*} [Field K] [Fintype 
     rw [Fintype.prod_sum]
     apply Finset.sum_congr rfl
     intro δ _
-    dsimp only
     rw [Finset.prod_mul_distrib, binaryCharacter_finXor, binaryCharacter_finXor]
     congr 1
     rw [← Finset.prod_mul_distrib]
@@ -1292,9 +1317,8 @@ private theorem parabolaConvolution_exposed {m F R : Type*} [Fintype m] [Decidab
         Polynomial.X * Polynomial.C (A q.1.1 q.1.2) *
           ∑ l ∈ Finset.range (Fintype.card m), (-Polynomial.X * Polynomial.C (A q.1.1 q.1.1)) ^ l)
       (fun _ => (0 : R[X])) p
-    rw [Matrix.submatrix_apply, parabolaConvolution, hdiff, parabolaKernel, parabolaExposedMatrix,
-      if_neg hij]
-    simp only [hnz, ↓reduceIte, hext, p]
+    dsimp [Matrix.submatrix_apply, parabolaConvolution, parabolaKernel, parabolaExposedMatrix]
+    rw [hdiff, if_neg hnz, if_neg hij, hext]
 
 /-- Partition of `ParabolaSites F` into the `|m|` exposed parabola sites `Sum.inl` and the
 `|F|^2 - |m|` guarded background sites `Sum.inr`. -/
@@ -1324,7 +1348,7 @@ private theorem polyEqUpTo_mul {R : Type*} [CommRing R] {n : ℕ} {f₁ g₁ f�
   rw [Polynomial.coeff_mul, Polynomial.coeff_mul]
   apply Finset.sum_congr rfl
   intro uv huv
-  have hsum : uv.1 + uv.2 = d := Finset.mem_antidiagonal.mp huv
+  have hsum : uv.1 + uv.2 = d := Finset.HasAntidiagonal.mem_antidiagonal.mp huv
   rw [h1 uv.1 (by omega), h2 uv.2 (by omega)]
 
 private theorem polyEqUpTo_finset_sum {R ι : Type*} [CommRing R] {n : ℕ}
@@ -1402,7 +1426,7 @@ private theorem pencil_top_permanent_coeff {ι R : Type*} [Fintype ι] [Decidabl
       Polynomial.C (B i j) + Polynomial.C (D i j) * Polynomial.X).permanent).coeff
       (Fintype.card ι) = D.permanent := by
   classical
-  rw [Matrix.permanent, Polynomial.finset_sum_coeff, Matrix.permanent]
+  rw [Matrix.permanent, Polynomial.finsetSum_coeff, Matrix.permanent]
   apply Finset.sum_congr rfl
   intro σ _
   let p : ι → R[X] := fun i =>
@@ -1507,17 +1531,6 @@ private theorem two_ne_zero_parabolaField5 (k : ℕ) : (2 : ParabolaField5 k) �
       _ = 0 := by ring
   exact one_ne_zero h1
 
-private theorem permanent_submatrix_equiv {α β R : Type*} [Fintype α] [Fintype β]
-    [DecidableEq α] [DecidableEq β] [CommSemiring R] (e : α ≃ β) (M : Matrix β β R) :
-    (M.submatrix e e).permanent = M.permanent := by
-  unfold Matrix.permanent
-  rw [← (Equiv.permCongr e).sum_comp]
-  apply Finset.sum_congr rfl
-  intro σ _
-  rw [← e.prod_comp]
-  apply Finset.prod_congr rfl
-  intro x _
-  simp [Matrix.submatrix, Equiv.permCongr_apply]
 
 open Classical in
 /-- **Characteristic-5 Frobenius Collapse on Unmasked Parabola Sites
@@ -1531,7 +1544,7 @@ theorem parabola_sidon_unmasked_char5_frobenius {R : Type*} [CommRing R] [CharP 
       (∑ x, h x) ^ Fintype.card (ParabolaSites (ParabolaField5 k)) := by
   classical
   let A := ParabolaSites (ParabolaField5 k)
-  have hG : IsPGroup 5 (Multiplicative A) := ZModModule.isPGroup_multiplicative
+  have hG : IsPGroup 5 (Multiplicative A) := ZModModule.isPGroup_multiplicative 5 A
   have main := permanent_regular_pgroup hG (fun x : Multiplicative A => h x.toAdd)
   have hcard : Fintype.card (Multiplicative A) = Fintype.card A :=
     Fintype.card_congr (Multiplicative.toAdd : Multiplicative A ≃ A)
@@ -2164,3 +2177,5 @@ theorem degree3_port_connector_permanent_exact {R : Type*} [CommSemiring R] {n :
 end Degree3PortConnectorPermanent
 
 end PaperProofs.PermanentBoundaries
+
+end

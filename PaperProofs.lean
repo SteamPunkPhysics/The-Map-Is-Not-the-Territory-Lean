@@ -1,3 +1,5 @@
+module
+
 /-
 Root import module for the formal verification suite accompanying Paper 1:
   *The Map Is Not the Territory: The Pitfalls of Lean Proofs and Specification Failures in
@@ -34,6 +36,6 @@ Modules (126 public theorems total, 0 `sorry`, 0 custom axioms):
      geometric border rank to exact rank over every finite field, and Kronecker-localized
      `(0, 0)` pointwise-vs.-formal matrix multiplication separation.
 -/
-import PaperProofs.ClaudeRefutation
-import PaperProofs.PermanentBoundaries
-import PaperProofs.OpenAIRefutation
+public import PaperProofs.ClaudeRefutation
+public import PaperProofs.PermanentBoundaries
+public import PaperProofs.OpenAIRefutation

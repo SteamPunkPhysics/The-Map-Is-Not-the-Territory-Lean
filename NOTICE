@@ -1,0 +1,13 @@
+The-Map-Is-Not-the-Territory-Lean
+Copyright 2026 Shiva Meucci
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party Apache-2.0 Attributions:
+1. PaperProofs/ClaudeRefutation.lean and Challenge.lean excerpt 10 minimal NS1 machine
+   declarations (`Tree`, `Fm`, `Run`, `Ev`, and tree-size helpers) from `vp-vnp/NS1/Machine.lean`
+   in `anthropics/formal-math` commit `11b6c7e3c927df2658f513b6b68ea7f8929c62c5`
+   (Copyright 2026 Anthropic, PBC; Apache License 2.0).
+2. `permanent_fromBlocks_zero21` in `PaperProofs/PermanentBoundaries.lean` adapts Mathlib4's
+   `Matrix.det_fromBlocks_zero₂₁` (Copyright 2018 Kenny Lau; authors Kenny Lau, Chris Hughes,
+   Anne Baanen; Apache License 2.0), removing determinant permutation signs for the permanent.

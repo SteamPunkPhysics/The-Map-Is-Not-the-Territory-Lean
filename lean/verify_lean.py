@@ -35,10 +35,11 @@ except ModuleNotFoundError:  # pragma: no cover
     tomllib = None  # type: ignore[assignment]
 
 
-LEAN_DIR = Path(__file__).resolve().parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+LEAN_DIR = SCRIPT_DIR if (SCRIPT_DIR / "lakefile.toml").exists() else SCRIPT_DIR.parent
 VERIFY_SCRIPT_PATH = Path(__file__).resolve()
-UPSTREAM_SPANS_PATH = LEAN_DIR / "upstream_ns1_spans.json"
-RECEIPT_PATH = LEAN_DIR / "lean_verification_receipt.json"
+UPSTREAM_SPANS_PATH = SCRIPT_DIR / "upstream_ns1_spans.json"
+RECEIPT_PATH = SCRIPT_DIR / "lean_verification_receipt.json"
 
 MODULES = [
     ("PaperProofs.ClaudeRefutation", LEAN_DIR / "PaperProofs" / "ClaudeRefutation.lean"),
@@ -344,7 +345,7 @@ def extract_public_theorems(lean_path: Path) -> list[dict[str, Any]]:
 
 
 def run_axiom_audit(lake_exe: str, theorems: list[dict[str, Any]]) -> dict[str, list[str]]:
-    driver_lines = ["import PaperProofs", ""]
+    driver_lines = ["module", "public import PaperProofs", ""]
     for thm in theorems:
         driver_lines.append(f"#print axioms {thm['qualified_name']}")
     driver_src = "\n".join(driver_lines) + "\n"
@@ -433,7 +434,7 @@ def main() -> int:
 
     # 4. Full `lake build`
     build_proc = subprocess.run(
-        [lake_exe, "build"],
+        [lake_exe, "build", "PaperProofs", "Solution"],
         cwd=str(LEAN_DIR),
         text=True,
         capture_output=True,

@@ -1,89 +1,4 @@
-================================================================================
-RELEASE LICENSING AND THIRD-PARTY ATTRIBUTION NOTICES
-================================================================================
-
-This release archive (`paper1_hexagon_claude_audit/`) is distributed under the following
-component licenses:
-
-1. Original Verification Scripts and Lean 4 Formal Proofs (`lean/`):
-   Copyright (c) 2026 Shiva Meucci
-   Licensed under the MIT License (full text in Section I below), except for the
-   explicitly attributed Apache-2.0 excerpts noted in item 3 below.
-
-2. Manuscript Text and Figures (`manuscript/`, `AI_DISCLOSURE_AND_PROVENANCE.md`):
-   Copyright (c) 2026 Shiva Meucci
-   Licensed under the Creative Commons Attribution 4.0 International License
-   (CC-BY-4.0; summary notice and canonical URL in Section II below).
-
-3. Third-Party Apache-2.0 Attributions (`lean/`):
-   (a) Excerpted NS1 Machine Semantics in `lean/PaperProofs/ClaudeRefutation.lean`
-       (`NS1` namespace, 10 upstream declaration spans verified by whitespace-
-       normalized SHA-256 in `lean/upstream_ns1_spans.json`):
-       Copyright (c) 2026 Anthropic, PBC. All rights reserved.
-       Source: `anthropics/formal-math`, commit
-       `11b6c7e3c927df2658f513b6b68ea7f8929c62c5`, file `vp-vnp/NS1/Machine.lean`.
-       Used under the Apache License, Version 2.0 (full text in Section III).
-       Prominent Modification Notice (Apache-2.0 Section 4(b)): Modified to omit
-       declarations and comments not required for standalone counterexample
-       verification, while preserving the 10 excerpted declaration bodies
-       verbatim up to whitespace.
-
-   (b) Adapted Gate-List Predicate and Block-Triangular Permanent Proof Pattern
-       in `lean/PaperProofs/PermanentBoundaries.lean`:
-       - Gate-list predicate `CircuitComputes` adapted from `Statement.lean` in
-         `anthropics/formal-math`, commit `11b6c7e3c927df2658f513b6b68ea7f8929c62c5`,
-         Copyright (c) 2026 Anthropic, PBC (Apache-2.0), modified for local
-         namespace and universe parameters.
-       - Block-triangular permanent proof `permanent_fromBlocks_zero21` adapted
-         from Mathlib4's `Matrix.det_fromBlocks_zero₂₁`, Copyright (c) 2018
-         Kenny Lau (upstream authors: Kenny Lau, Chris Hughes, Anne Baanen),
-         used under the Apache License, Version 2.0, modified to remove
-         determinant permutation signs.
-
-================================================================================
-SECTION I: MIT LICENSE (ORIGINAL CODE, RTL, AND FORMAL PROOFS)
-================================================================================
-
-MIT License
-
-Copyright (c) 2026 Shiva Meucci
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-================================================================================
-SECTION II: CREATIVE COMMONS ATTRIBUTION 4.0 INTERNATIONAL (MANUSCRIPT TEXT)
-================================================================================
-
-Copyright (c) 2026 Shiva Meucci
-
-The manuscript files in `manuscript/` and `AI_DISCLOSURE_AND_PROVENANCE.md` are
-licensed under the Creative Commons Attribution 4.0 International License
-(CC BY 4.0). To view a copy of this license, visit:
-
-    https://creativecommons.org/licenses/by/4.0/
-    https://creativecommons.org/licenses/by/4.0/legalcode
-
-================================================================================
-SECTION III: APACHE LICENSE, VERSION 2.0 (ATTRIBUTED EXCERPTS)
-================================================================================
-
-                                 Apache License
+Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
 
@@ -259,3 +174,28 @@ SECTION III: APACHE LICENSE, VERSION 2.0 (ATTRIBUTED EXCERPTS)
       of your accepting any such warranty or additional liability.
 
    END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
