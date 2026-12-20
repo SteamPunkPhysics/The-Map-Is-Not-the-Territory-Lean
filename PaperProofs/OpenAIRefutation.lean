@@ -91,12 +91,12 @@ noncomputable def matMulEntryPoly {F : Type*} [CommSemiring F] (s : ℕ) (i j : 
     MvPolynomial (MatrixPairVar s) F :=
   ∑ k : Fin s, MvPolynomial.X (Sum.inl (i, k)) * MvPolynomial.X (Sum.inr (k, j))
 
-/-- **Impossibility of a Ground-Field Regular-Point Step Over Every Finite Field
+/-- **Obstruction to Guaranteeing Ground-Field Regular Points for Formal Division Circuits Over Finite Fields
 (`lemma24_no_regular_point_over_finiteField`):**
 Over every finite field `F` and matrix order `s > 0`, there exists a nonzero denominator
 polynomial `D ∈ MvPolynomial (MatrixPairVar s) F` (`D ≠ 0`) that vanishes at every ground-field
-matrix pair `a : MatrixPairVar s → F`, so no regular Taylor expansion center `a ∈ F^(2 s^2)`
-with `D(a) ≠ 0` exists in `F`. -/
+matrix pair `a : MatrixPairVar s → F`, so regular ground-field evaluation points `a ∈ F^(2 s^2)`
+with `D(a) ≠ 0` cannot be guaranteed for arbitrary formal division circuits over `F`. -/
 theorem lemma24_no_regular_point_over_finiteField (F : Type*) [Field F] [Fintype F]
     {s : ℕ} (hs : 0 < s) :
     ∃ D : MvPolynomial (MatrixPairVar s) F,
@@ -326,8 +326,10 @@ def isConstWire {F I : Type*} (P : List (DivStep F I)) (idx : ℕ) : Bool :=
   | some s => isConstStep s
   | none => false
 
-/-- Printed Lemma 2.4 nonscalar gate cost: counts `.mul u v` only when both `u` and `v` are
-nonconstant, and `.quot u v` only when the divisor `v` is nonconstant. -/
+/-- Literal-constant nonscalar gate step counter: given a literal-constant wire test `isConst`
+(instantiated by `isConstWire P`, testing whether an operand wire was introduced by a literal
+`.const` instruction), counts `.mul u v` only when neither `u` nor `v` is a literal constant wire
+and `.quot u v` only when the divisor `v` is not a literal constant wire. -/
 def stepPrintedNonscalar {F I : Type*} (isConst : ℕ → Bool) : DivStep F I → ℕ
   | .mul u v => if !isConst u && !isConst v then 1 else 0
   | .quot _ v => if !isConst v then 1 else 0
@@ -475,26 +477,69 @@ private theorem runDivStepsPoly_repeatMulOne {F I : Type*} [Field F]
       exact list_getD_concat_length env _ 0
     · exact list_getLastD_concat env _ 0
 
-/-- **Unbounded Gap Between Printed Nonscalar Gate Count and `productQuotientCount`
+/-- Single-step well-formedness for a division-free straight-line program at wire index `idx`:
+forbids `.quot` and requires every binary gate `.add u w`, `.sub u w`, `.mul u w` to reference
+strictly earlier wires `u < idx ∧ w < idx`. -/
+def IsValidDivFreeStepAt {F I : Type*} (idx : ℕ) (s : DivStep F I) : Prop :=
+  DivStep.casesOn s
+    (fun _ => True)
+    (fun _ => True)
+    (fun u w => u < idx ∧ w < idx)
+    (fun u w => u < idx ∧ w < idx)
+    (fun u w => u < idx ∧ w < idx)
+    (fun _ _ => False)
+
+/-- Recursive wire-index validity across a division-free instruction suffix starting at `idx`. -/
+def IsValidDivFreeSteps {F I : Type*} : ℕ → List (DivStep F I) → Prop
+  | _, [] => True
+  | idx, s :: rest => IsValidDivFreeStepAt idx s ∧ IsValidDivFreeSteps (idx + 1) rest
+
+/-- Predicate certifying that `P` is a non-empty, division-free straight-line program in which
+every operand wire strictly precedes its instruction (`u < idx ∧ w < idx`). -/
+def IsValidDivFreeSLP {F I : Type*} (P : List (DivStep F I)) : Prop :=
+  P ≠ [] ∧ IsValidDivFreeSteps 0 P
+
+private theorem repeatMulZero_validDivFree {F I : Type*} :
+    ∀ (k cur : ℕ), IsValidDivFreeSteps (cur + 1) (repeatMulZero (F := F) (I := I) k cur)
+  | 0, _ => trivial
+  | k + 1, cur =>
+    ⟨⟨Nat.zero_lt_succ cur, Nat.lt_succ_self cur⟩, repeatMulZero_validDivFree k (cur + 1)⟩
+
+private theorem scalarMulChain_isValidDivFreeSLP {F I : Type*} (c : F) (v : I) (m : ℕ) :
+    IsValidDivFreeSLP (scalarMulChain c v m) :=
+  ⟨List.cons_ne_nil _ _, trivial, trivial, repeatMulZero_validDivFree m 1⟩
+
+/-- **Unbounded Gap Between Literal-Constant Nonscalar Gate Count and `productQuotientCount`
+on Well-Formed Division-Free Straight-Line Programs
 (`unbounded_gap_printedNonscalar_vs_leanProductQuotientCount`):**
-For every `m : ℕ`, there exists a division-free straight-line program computing the exact variable
-`X_v` with `0` printed nonscalar gates (`printedNonscalarCount P = 0`) while incurring arbitrarily
-large `leanProductQuotientCount P = m`. -/
+For every `m : ℕ`, the explicit division-free straight-line program `scalarMulChain (1 : F) v m`
+is well-formed (`IsValidDivFreeSLP`, every operand wire strictly preceding its instruction and
+zero divisions), evaluates to `X_v`, and incurs `0` gates under the literal-constant wire counter
+`printedNonscalarCount` (matching printed Lemma 2.4's nonconstant-operand rule on this witness,
+since wire `0` is the constant `1` and every multiplied wire evaluates to `X_v`) while incurring
+`leanProductQuotientCount = m`. -/
 theorem unbounded_gap_printedNonscalar_vs_leanProductQuotientCount
     {F I : Type*} [Field F] (v : I) (m : ℕ) :
+    IsValidDivFreeSLP (scalarMulChain (1 : F) v m) ∧
+    evalDivProgPoly (scalarMulChain (1 : F) v m) = MvPolynomial.X v ∧
+    printedNonscalarCount (scalarMulChain (1 : F) v m) = 0 ∧
+    leanProductQuotientCount (scalarMulChain (1 : F) v m) = m ∧
     ∃ P : List (DivStep F I),
+      IsValidDivFreeSLP P ∧
       evalDivProgPoly P = MvPolynomial.X v ∧
       printedNonscalarCount P = 0 ∧
       leanProductQuotientCount P = m := by
   let P := scalarMulChain (1 : F) v m
-  refine ⟨P, ?_,
-    scalarMulChain_printedNonscalarCost_zero (1 : F) v m,
-    scalarMulChain_leanProductQuotientCount_eq (1 : F) v m⟩
-  change (runDivStepsPoly P [] (.const (1 : F) :: .input v :: repeatMulZero m 1)).getLastD 0 =
-    MvPolynomial.X v
-  dsimp [runDivStepsPoly, evalDivStepPoly]
-  simpa only [map_one] using
-    runDivStepsPoly_repeatMulOne P v m 1 [1, MvPolynomial.X v] rfl rfl rfl rfl
+  have hval : evalDivProgPoly P = MvPolynomial.X v := by
+    change (runDivStepsPoly P [] (.const (1 : F) :: .input v :: repeatMulZero m 1)).getLastD 0 =
+      MvPolynomial.X v
+    dsimp [runDivStepsPoly, evalDivStepPoly]
+    simpa only [map_one] using
+      runDivStepsPoly_repeatMulOne P v m 1 [1, MvPolynomial.X v] rfl rfl rfl rfl
+  have hvalid : IsValidDivFreeSLP P := scalarMulChain_isValidDivFreeSLP (1 : F) v m
+  have hp0 : printedNonscalarCount P = 0 := scalarMulChain_printedNonscalarCost_zero (1 : F) v m
+  have hpm : leanProductQuotientCount P = m := scalarMulChain_leanProductQuotientCount_eq (1 : F) v m
+  exact ⟨hvalid, hval, hp0, hpm, ⟨P, hvalid, hval, hp0, hpm⟩⟩
 
 /-! ## Part 4: Ground-Field Finite-Field Zariski Collapse & Pointwise-vs.-Formal Separation -/
 

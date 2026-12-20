@@ -26,15 +26,18 @@ Modules (126 public theorems total, 0 `sorry`, 0 custom axioms):
      circuits, plus flat-branch cycle-difference Walsh contraction, joint two-hub
      unrestricted Walsh contraction, `b`-open-hub cycle-arc `(q^d)^b = Q^b` scaling, and
      conditional two-hub permanent log-size sharpening.
-  3. `PaperProofs.OpenAIRefutation` (16 public theorems) — Machine-checked specification audit
-     of OpenAI's November 24, 2026 `ω_F = 9/4` proof vs. formalization: finite-field vanishing-
-     ideal obstruction to Lemma 2.4's ground-field regular-point Taylor center, non-transfer of
-     extension-field bilinear rank on the `𝔽_4 / 𝔽_2` multiplication tensor (exact `rank_{F4} = 2`
-     vs. exact `rank_{𝔽_2} = 3`), unbounded scalar-multiplication and scalar-division cost gaps
-     between printed nonscalar gate complexity and `productQuotientCount` (both computing `X_v`
-     identically), ground-field Zariski-closure discreteness collapsing literal ground-field
-     geometric border rank to exact rank over every finite field, and Kronecker-localized
-     `(0, 0)` pointwise-vs.-formal matrix multiplication separation.
+  3. `PaperProofs.OpenAIRefutation` (16 main public theorems + 1 `F4.ext` helper) — Machine-checked
+     specification audit of OpenAI's November 24, 2026 `ω_F = 9/4` proof vs. formalization:
+     finite-field vanishing-ideal obstruction showing regular ground-field evaluation points cannot
+     be guaranteed for arbitrary formal division circuits, non-transfer of extension-field bilinear
+     rank on the `𝔽_4 / 𝔽_2` multiplication tensor (exact `rank_{F4} = 2` vs. exact `rank_{𝔽_2} = 3`),
+     unbounded scalar-multiplication and scalar-division cost gaps between the literal-constant wire
+     counter `printedNonscalarCount` (agreeing with printed Lemma 2.4's nonconstant-operand rule on
+     the explicit well-formed division-free `scalarMulChain` and scalar-division witnesses) and
+     `productQuotientCount` (both computing `X_v` identically), ground-field Zariski-closure
+     discreteness on finite index sets collapsing ground-field geometric border rank to exact rank
+     over every finite field, and Kronecker-localized `(0, 0)` pointwise-vs.-formal matrix
+     multiplication separation.
 -/
 public import PaperProofs.ClaudeRefutation
 public import PaperProofs.PermanentBoundaries

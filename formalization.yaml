@@ -3,9 +3,10 @@ version: "v0.4"
 project:
   name: "Specification Fidelity and Permanent Boundaries in Formalized Algebraic Circuit Lower Bounds"
   description: >-
-    Lean 4 / Mathlib formalization (126 theorems across three modules, with twelve principal
-    statements audited in Challenge.lean) analyzing specification fidelity in two frontier-AI
-    algebraic-complexity releases alongside algebraic permanent hardness boundaries.
+    Lean 4 / Mathlib formalization (126 main theorems plus 2 module/extensionality helper lemmas
+    across three modules, with twelve principal statements audited in Challenge.lean) analyzing
+    specification fidelity in two frontier-AI algebraic-complexity releases alongside algebraic
+    permanent hardness boundaries.
     First, for the NS1 tree-evaluation machine of Anthropic's November 2026 VP != VNP preprint
     (hexagon:2611.00954v1), we prove that replacing Section I.1's strict unary formula-tag grammar
     with Appendix Q's right-spine length decoder (Fm.ofTree) under dynamic opcode 6 splits identical
@@ -14,13 +15,17 @@ project:
     halting behavior (53-node self-application halting under StrictEv while admitting no finite Ev
     derivation). Second, for OpenAI's November 2026 matrix-exponent release (omega_F = 9/4), we
     prove that over every finite field F of order q and matrix order s > 0, nonzero polynomials
-    X_v^q - X_v != 0 vanish across all of F^(2 s^2) (precluding ground-field regular-point
-    evaluation and separating pointwise matrix multiplication from MvPolynomial formal identity),
-    the ground-field Zariski topology on F^I is discrete so ground-field geometric border rank
+    X_v^q - X_v != 0 vanish across all of F^(2 s^2) (showing that regular ground-field evaluation
+    points cannot be guaranteed for arbitrary formal division circuits, and separating pointwise
+    matrix multiplication from MvPolynomial formal identity), for every finite index set I the
+    ground-field Zariski topology on F^I is discrete so ground-field geometric border rank
     collapses to exact rank, bilinear tensor rank drops strictly under quadratic field extension
     on F_4 / F_2 multiplication (rank 2 over F_4 versus exact rank 3 over F_2), and charging +1
     for scalar multiplications in productQuotientCount creates an unbounded 0-versus-m cost gap
-    against printed nonscalar gate complexity on programs computing X_v. Third, over any integral
+    on explicit well-formed division-free literal-constant scalar-multiplication chains
+    scalarMulChain(1, v, m) computing X_v (where every operand wire strictly precedes its
+    instruction and both the literal-constant wire counter printedNonscalarCount and the printed
+    nonconstant-operand rule charge 0). Third, over any integral
     domain R, any finite family of rational polynomial branches covering the n x n permanent on an
     infinite Cartesian grid forces one branch to equal the formal indeterminate permanent in
     Frac(R[X]), and universal degree-3 (at most 3 nonzeros per row and column) bipartite
@@ -81,7 +86,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Proves all 126 formal theorems in PaperProofs (including the 12 principal Challenge statements)
+    Proves all 126 main theorems (plus 2 module/extensionality helper lemmas, 128 public theorem
+    declarations total) in PaperProofs, including the 12 principal Challenge statements,
     with zero sorry and standard Lean core axioms only. As stated in Section 6 of the companion
     manuscript, four literature reductions cited in prose (Valiant's VNP-completeness of the
     permanent, Strassen's 1973 infinite-field division-elimination theorem, FWHT arithmetic counts,

@@ -212,14 +212,12 @@ instance : CommRing F4 where
   add_comm a b := by ext <;> simp <;> ring
   neg_add_cancel a := by ext <;> exact neg_add_cancel _
   sub_eq_add_neg a b := by ext <;> exact sub_eq_add_neg _ _
-  nsmul_zero _ := rfl; nsmul_succ _ _ := rfl
-  zsmul_zero' _ := rfl; zsmul_succ' _ _ := rfl; zsmul_neg' _ _ := rfl
-  npow_zero _ := rfl; npow_succ _ _ := rfl
-  mul_assoc a b c := by ext <;> simp <;> ring
-  one_mul a := by ext <;> simp
+  nsmul_zero _ := rfl; nsmul_succ _ _ := rfl; zsmul_zero' _ := rfl; zsmul_succ' _ _ := rfl; zsmul_neg' _ _ := rfl
+  npow_zero _ := rfl; npow_succ _ _ := rfl; one_mul a := by ext <;> simp
   mul_one a := by ext <;> simp
   zero_mul a := by ext <;> simp
   mul_zero a := by ext <;> simp
+  mul_assoc a b c := by ext <;> simp <;> ring
   left_distrib a b c := by ext <;> simp <;> ring
   right_distrib a b c := by ext <;> simp <;> ring
   mul_comm a b := by ext <;> simp <;> ring
@@ -231,29 +229,34 @@ def isConstStep {F I : Type*} : DivStep F I → Bool | .const _ => true | _ => f
 def isConstWire {F I : Type*} (P : List (DivStep F I)) (idx : ℕ) : Bool :=
   match P[idx]? with | some s => isConstStep s | none => false
 def stepPrintedNonscalar {F I : Type*} (isConst : ℕ → Bool) : DivStep F I → ℕ
-  | .mul u v => if !isConst u && !isConst v then 1 else 0
-  | .quot _ v => if !isConst v then 1 else 0
-  | _ => 0
-def printedNonscalarCount {F I : Type*} (P : List (DivStep F I)) : ℕ :=
-  (P.map (stepPrintedNonscalar (isConstWire P))).sum
+  | .mul u v => if !isConst u && !isConst v then 1 else 0 | .quot _ v => if !isConst v then 1 else 0 | _ => 0
+def printedNonscalarCount {F I : Type*} (P : List (DivStep F I)) : ℕ := (P.map (stepPrintedNonscalar (isConstWire P))).sum
 def stepLeanProdQuot {F I : Type*} : DivStep F I → ℕ | .mul _ _ => 1 | .quot _ _ => 1 | _ => 0
 def leanProductQuotientCount {F I : Type*} (P : List (DivStep F I)) : ℕ := (P.map stepLeanProdQuot).sum
+def repeatMulZero {F I : Type*} : ℕ → ℕ → List (DivStep F I)
+  | 0, _ => [] | k + 1, cur => .mul 0 cur :: repeatMulZero k (cur + 1)
+def scalarMulChain {F I : Type*} (c : F) (v : I) (m : ℕ) : List (DivStep F I) := .const c :: .input v :: repeatMulZero m 1
 noncomputable def evalDivStepPoly {F I : Type*} [Field F]
     (P : List (DivStep F I)) (env : List (MvPolynomial I F)) : DivStep F I → MvPolynomial I F
   | .const c => MvPolynomial.C c | .input v => MvPolynomial.X v
-  | .add u v => env.getD u 0 + env.getD v 0 | .sub u v => env.getD u 0 - env.getD v 0
-  | .mul u v => env.getD u 0 * env.getD v 0
-  | .quot u v =>
-    Option.casesOn P[v]? 0 fun st =>
-      DivStep.casesOn st (fun c => env.getD u 0 * MvPolynomial.C (c⁻¹))
-        (fun _ => 0) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0)
+  | .add u v => env.getD u 0 + env.getD v 0 | .sub u v => env.getD u 0 - env.getD v 0 | .mul u v => env.getD u 0 * env.getD v 0
+  | .quot u v => Option.casesOn P[v]? 0 fun st => DivStep.casesOn st (fun c => env.getD u 0 * MvPolynomial.C (c⁻¹))
+      (fun _ => 0) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0)
 noncomputable def runDivStepsPoly {F I : Type*} [Field F]
     (P : List (DivStep F I)) (env : List (MvPolynomial I F)) : List (DivStep F I) → List (MvPolynomial I F)
   | [] => env | s :: ss => runDivStepsPoly P (env ++ [evalDivStepPoly P env s]) ss
 noncomputable def evalDivProgPoly {F I : Type*} [Field F] (P : List (DivStep F I)) : MvPolynomial I F :=
   (runDivStepsPoly P [] P).getLastD 0
+def IsValidDivFreeStepAt {F I : Type*} (idx : ℕ) (s : DivStep F I) : Prop :=
+  DivStep.casesOn s (fun _ => True) (fun _ => True) (fun u w => u < idx ∧ w < idx)
+    (fun u w => u < idx ∧ w < idx) (fun u w => u < idx ∧ w < idx) (fun _ _ => False)
+def IsValidDivFreeSteps {F I : Type*} : ℕ → List (DivStep F I) → Prop
+  | _, [] => True | idx, s :: rest => IsValidDivFreeStepAt idx s ∧ IsValidDivFreeSteps (idx + 1) rest
+def IsValidDivFreeSLP {F I : Type*} (P : List (DivStep F I)) : Prop := P ≠ [] ∧ IsValidDivFreeSteps 0 P
 theorem unbounded_gap_printedNonscalar_vs_leanProductQuotientCount {F I : Type*} [Field F] (v : I) (m : ℕ) :
-    ∃ P : List (DivStep F I), evalDivProgPoly P = MvPolynomial.X v ∧
+    IsValidDivFreeSLP (scalarMulChain (1 : F) v m) ∧ evalDivProgPoly (scalarMulChain (1 : F) v m) = MvPolynomial.X v ∧
+    printedNonscalarCount (scalarMulChain (1 : F) v m) = 0 ∧ leanProductQuotientCount (scalarMulChain (1 : F) v m) = m ∧
+    ∃ P : List (DivStep F I), IsValidDivFreeSLP P ∧ evalDivProgPoly P = MvPolynomial.X v ∧
       printedNonscalarCount P = 0 ∧ leanProductQuotientCount P = m := by sorry
 def zariskiClosureOver (F I : Type*) [CommSemiring F] (S : Set (I → F)) : Set (I → F) :=
   {x | ∀ p : MvPolynomial I F, (∀ y ∈ S, MvPolynomial.eval y p = 0) → MvPolynomial.eval x p = 0}
@@ -261,8 +264,7 @@ def GroundFieldBorderRankAtMost {F I : Type*} [CommSemiring F] (RankAtMost : (I 
   T ∈ zariskiClosureOver F I {S | RankAtMost S}
 theorem finiteField_groundField_borderRank_collapses_to_rank {F I : Type*} [Field F] [Fintype F] [Fintype I]
     (RankAtMost : (I → F) → Prop) (T : I → F) : GroundFieldBorderRankAtMost RankAtMost T ↔ RankAtMost T := by sorry
-def FormalCorrectMatrixPoly {F : Type*} [CommSemiring F] (s : ℕ) (P : Fin s → Fin s → MvPolynomial (MatrixPairVar s) F) : Prop :=
-  ∀ i j : Fin s, P i j = matMulEntryPoly s i j
+def FormalCorrectMatrixPoly {F : Type*} [CommSemiring F] (s : ℕ) (P : Fin s → Fin s → MvPolynomial (MatrixPairVar s) F) : Prop := ∀ i j : Fin s, P i j = matMulEntryPoly s i j
 def PointwiseCorrectMatrixPoly {F : Type*} [CommSemiring F] (s : ℕ) (P : Fin s → Fin s → MvPolynomial (MatrixPairVar s) F) : Prop :=
   ∀ (a : MatrixPairVar s → F) (i j : Fin s), MvPolynomial.eval a (P i j) = ∑ k : Fin s, a (Sum.inl (i, k)) * a (Sum.inr (k, j))
 theorem pointwise_matrixMul_without_formalCorrect_over_finiteField (F : Type*) [Field F] [Fintype F] {s : ℕ} (hs : 0 < s) :
@@ -270,14 +272,11 @@ theorem pointwise_matrixMul_without_formalCorrect_over_finiteField (F : Type*) [
 end PaperProofs.OpenAIRefutation
 namespace PaperProofs.PermanentBoundaries
 open scoped BigOperators Polynomial
-noncomputable def indetMatrix (n : ℕ) (R : Type*) [CommSemiring R] : Matrix (Fin n) (Fin n) (MvPolynomial (Fin (n * n)) R) :=
-  Matrix.of fun i j => MvPolynomial.X (finProdFinEquiv (i, j))
+noncomputable def indetMatrix (n : ℕ) (R : Type*) [CommSemiring R] : Matrix (Fin n) (Fin n) (MvPolynomial (Fin (n * n)) R) := Matrix.of fun i j => MvPolynomial.X (finProdFinEquiv (i, j))
 theorem finite_branch_rational_cartesian_grid_forces_permanent {R : Type*} [CommRing R] [IsDomain R]
-    {n B : ℕ} (S : Fin (n * n) → Set R) (hS : ∀ k : Fin (n * n), (S k).Infinite)
-    (p q : Fin B → MvPolynomial (Fin (n * n)) R)
-    (hcover : ∀ x : Fin (n * n) → R, (∀ k : Fin (n * n), x k ∈ S k) →
-      ∃ b : Fin B, MvPolynomial.eval x (q b) ≠ 0 ∧
-        MvPolynomial.eval x (p b) = MvPolynomial.eval x (q b) * (Matrix.of fun i j : Fin n => x (finProdFinEquiv (i, j))).permanent) :
+    {n B : ℕ} (S : Fin (n * n) → Set R) (hS : ∀ k : Fin (n * n), (S k).Infinite) (p q : Fin B → MvPolynomial (Fin (n * n)) R)
+    (hcover : ∀ x : Fin (n * n) → R, (∀ k : Fin (n * n), x k ∈ S k) → ∃ b : Fin B, MvPolynomial.eval x (q b) ≠ 0 ∧
+      MvPolynomial.eval x (p b) = MvPolynomial.eval x (q b) * (Matrix.of fun i j : Fin n => x (finProdFinEquiv (i, j))).permanent) :
     ∃ b : Fin B, q b ≠ 0 ∧ p b = q b * (indetMatrix n R).permanent := by sorry
 abbrev PortIdx (n : ℕ) := (Fin n × Fin n) ⊕ (Fin n × Fin (n - 1))
 def portConnectorMatrix {R : Type*} [CommSemiring R] {n : ℕ} (X : Matrix (Fin n) (Fin n) R) : Matrix (PortIdx n) (PortIdx n) R

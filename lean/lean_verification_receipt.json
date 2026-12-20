@@ -1,6 +1,6 @@
 {
   "format": "paper_release.lean_verification_receipt.v2",
-  "verified_utc": "2026-12-18T18:32:44.133727+00:00",
+  "verified_utc": "2026-12-20T18:46:58.102978+00:00",
   "all_checks_passed": true,
   "toolchain": "leanprover/lean4:v4.37.1",
   "lean_version": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
@@ -129,10 +129,10 @@
     "lean-toolchain": "a06f7c65317cd9e1008ab47c3d57d9f7c096b82188dc0d7c3c0e4933ae7d3f89",
     "lakefile.toml": "68215bd9a5d5c59ff7eab8808330c9bc5dd2ce544caf1e301a794ab3d5d2eb29",
     "lake-manifest.json": "b7fcbf099eba6b0e880f1e96f49e4f864eead59b83bde51d98a1e4e9f1b161e5",
-    "PaperProofs.lean": "80a14a73bab82ba200760b7d85d5c4836f9cf04157206de02a5b21b5a0feebd3",
+    "PaperProofs.lean": "b22d1c619fc5e018900d0aa57c140d40ef77a22fa67d07a16ade2c2f2292d5d4",
     "PaperProofs/ClaudeRefutation.lean": "426fc3865c8ab62c610167851bdd723382e5c5a0fa34378468ed259ce3bacddf",
     "PaperProofs/PermanentBoundaries.lean": "1a80031ae95eea1fdbecceccf4f9c852f7bde8d29b99e016e9fce173414ebc54",
-    "PaperProofs/OpenAIRefutation.lean": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+    "PaperProofs/OpenAIRefutation.lean": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
   },
   "module_count": 3,
   "theorem_count": 128,
@@ -1569,7 +1569,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "finiteField_pow_card_sub_self_eval_zero",
@@ -1582,7 +1582,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "lemma24_no_regular_point_over_finiteField",
@@ -1595,7 +1595,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "lemma24_valid_rational_identity_no_ground_eval",
@@ -1608,7 +1608,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "f4MulTensor_no_rank2_over_f2",
@@ -1621,7 +1621,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "f4MulTensor_rank3_over_f2",
@@ -1634,7 +1634,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "F4.ext",
@@ -1643,7 +1643,7 @@
       "line": 201,
       "signature": "@[ext] theorem F4.ext {a b : F4} (hre : a.re = b.re) (him : a.im = b.im) : a = b",
       "axioms": [],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "f4MulTensor_rank2_over_f4",
@@ -1656,7 +1656,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "extension_rank_bound_does_not_transfer_to_groundField",
@@ -1669,110 +1669,110 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "scalarMulChain_printedNonscalarCost_zero",
       "qualified_name": "PaperProofs.OpenAIRefutation.scalarMulChain_printedNonscalarCost_zero",
       "file": "PaperProofs/OpenAIRefutation.lean",
-      "line": 370,
+      "line": 372,
       "signature": "theorem scalarMulChain_printedNonscalarCost_zero {F I : Type*} (c : F) (v : I) (m : \u2115) : printedNonscalarCount (scalarMulChain c v m) = 0",
       "axioms": [
         "propext",
         "Classical.choice"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "scalarMulChain_leanProductQuotientCount_eq",
       "qualified_name": "PaperProofs.OpenAIRefutation.scalarMulChain_leanProductQuotientCount_eq",
       "file": "PaperProofs/OpenAIRefutation.lean",
-      "line": 391,
+      "line": 393,
       "signature": "theorem scalarMulChain_leanProductQuotientCount_eq {F I : Type*} (c : F) (v : I) (m : \u2115) : leanProductQuotientCount (scalarMulChain c v m) = m",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "unbounded_gap_printedNonscalar_vs_leanProductQuotientCount",
       "qualified_name": "PaperProofs.OpenAIRefutation.unbounded_gap_printedNonscalar_vs_leanProductQuotientCount",
       "file": "PaperProofs/OpenAIRefutation.lean",
-      "line": 483,
-      "signature": "theorem unbounded_gap_printedNonscalar_vs_leanProductQuotientCount {F I : Type*} [Field F] (v : I) (m : \u2115) : \u2203 P : List (DivStep F I), evalDivProgPoly P = MvPolynomial.X v \u2227 printedNonscalarCount P = 0 \u2227 leanProductQuotientCount P = m",
+      "line": 521,
+      "signature": "theorem unbounded_gap_printedNonscalar_vs_leanProductQuotientCount {F I : Type*} [Field F] (v : I) (m : \u2115) : IsValidDivFreeSLP (scalarMulChain (1 : F) v m) \u2227 evalDivProgPoly (scalarMulChain (1 : F) v m) = MvPolynomial.X v \u2227 printedNonscalarCount (scalarMulChain (1 : F) v m) = 0 \u2227 leanProductQuotientCount (scalarMulChain (1 : F) v m) = m \u2227 \u2203 P : List (DivStep F I), IsValidDivFreeSLP P \u2227 evalDivProgPoly P = MvPolynomial.X v \u2227 printedNonscalarCount P = 0 \u2227 leanProductQuotientCount P = m",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "finiteField_every_subset_zariskiClosed_over_groundField",
       "qualified_name": "PaperProofs.OpenAIRefutation.finiteField_every_subset_zariskiClosed_over_groundField",
       "file": "PaperProofs/OpenAIRefutation.lean",
-      "line": 538,
+      "line": 583,
       "signature": "theorem finiteField_every_subset_zariskiClosed_over_groundField (F I : Type*) [Field F] [Fintype F] [Fintype I] (S : Set (I \u2192 F)) : zariskiClosureOver F I S = S",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "finiteField_groundField_borderRank_collapses_to_rank",
       "qualified_name": "PaperProofs.OpenAIRefutation.finiteField_groundField_borderRank_collapses_to_rank",
       "file": "PaperProofs/OpenAIRefutation.lean",
-      "line": 567,
+      "line": 612,
       "signature": "theorem finiteField_groundField_borderRank_collapses_to_rank {F I : Type*} [Field F] [Fintype F] [Fintype I] (RankAtMost : (I \u2192 F) \u2192 Prop) (T : I \u2192 F) : GroundFieldBorderRankAtMost RankAtMost T \u2194 RankAtMost T",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "pointwise_matrixMul_without_formalCorrect_over_finiteField",
       "qualified_name": "PaperProofs.OpenAIRefutation.pointwise_matrixMul_without_formalCorrect_over_finiteField",
       "file": "PaperProofs/OpenAIRefutation.lean",
-      "line": 591,
+      "line": 636,
       "signature": "theorem pointwise_matrixMul_without_formalCorrect_over_finiteField (F : Type*) [Field F] [Fintype F] {s : \u2115} (hs : 0 < s) : \u2203 P : Fin s \u2192 Fin s \u2192 MvPolynomial (MatrixPairVar s) F, PointwiseCorrectMatrixPoly s P \u2227 \u00ac FormalCorrectMatrixPoly s P",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "f4MulTensor_no_rank1_over_f4",
       "qualified_name": "PaperProofs.OpenAIRefutation.f4MulTensor_no_rank1_over_f4",
       "file": "PaperProofs/OpenAIRefutation.lean",
-      "line": 619,
+      "line": 664,
       "signature": "theorem f4MulTensor_no_rank1_over_f4 : \u00ac HasBilinearRankLE F4 1 (f4MulBilin F4)",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     },
     {
       "name": "unbounded_gap_scalarDiv_printedNonscalar_vs_leanProductQuotientCount",
       "qualified_name": "PaperProofs.OpenAIRefutation.unbounded_gap_scalarDiv_printedNonscalar_vs_leanProductQuotientCount",
       "file": "PaperProofs/OpenAIRefutation.lean",
-      "line": 708,
+      "line": 753,
       "signature": "theorem unbounded_gap_scalarDiv_printedNonscalar_vs_leanProductQuotientCount {F I : Type*} [Field F] (v : I) (m : \u2115) : evalDivProgPoly (scalarDivChain (1 : F) v m) = MvPolynomial.X v \u2227 printedNonscalarCount (scalarDivChain (1 : F) v m) = 0 \u2227 leanProductQuotientCount (scalarDivChain (1 : F) v m) = m",
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "file_sha256": "92755efef0203db28f1ad231978fd863a8db82fbf31c49d025be0b482f83ee0b"
+      "file_sha256": "f4940918e4595b1f29d2aaeb46982f73f4c8ee958ead0cabe6ee97b786b1d538"
     }
   ]
 }
