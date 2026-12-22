@@ -1,9 +1,9 @@
 {
   "upload_type": "software",
   "title": "The-Map-Is-Not-the-Territory-Lean: 126 Lean 4 Theorems Auditing Specification Fidelity in Claude's VP != VNP and OpenAI's N^(9/4) Releases",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "access_right": "open",
-  "license": "mit",
+  "license": "apache-2.0",
   "language": "eng",
   "creators": [
     {
