@@ -1,6 +1,9 @@
-name = "PaperProofs"
-version = "1.0.0"
-keywords = ["math"]
+name = "TheMapIsNotTheTerritoryLean"
+version = "1.1.0"
+description = "128 Lean 4 theorems (PALOMAR-2026-12-21-000029) auditing specification fidelity in Claude's VP != VNP and OpenAI's N^(9/4) releases alongside permanent hardness boundaries."
+homepage = "https://artcog.org"
+license = "Apache-2.0"
+keywords = ["math", "circuit-complexity", "vp-vs-vnp", "permanent", "formal-verification"]
 defaultTargets = ["PaperProofs", "Challenge", "Solution"]
 
 [leanOptions]
